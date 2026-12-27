@@ -45,7 +45,8 @@ public static class StorageEventParser
 
         var data = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var item in root!.Element(Ns + "EventData")?.Elements(Ns + "Data") ?? [])
-            if (item.Attribute("Name")?.Value is { } name && item.Value.Trim() is { Length: > 0 } value)
+            if (item.Attribute("Name")?.Value is { } name && item.Value.Trim() is { Length: > 0 } value
+                && value != "NULL") // written by Windows where a disk reports nothing
                 data[name] = value;
 
         var partition = channel == StorageChannels.Partition;

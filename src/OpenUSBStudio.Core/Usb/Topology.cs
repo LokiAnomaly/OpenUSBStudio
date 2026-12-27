@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 namespace OpenUSBStudio.Core.Usb;
 
-public sealed record ControllerData(string InstanceId);
+public sealed record ControllerData(string InstanceId, string? Name = null);
 
 /// <param name="Ports">Empty when <paramref name="Error"/> says why the hub could not be queried.</param>
 public sealed record HubData(string InstanceId, string? ParentId, string? DriverKey, IReadOnlyList<PortData> Ports,
@@ -14,7 +14,7 @@ public sealed record BusData(IReadOnlyList<ControllerData> Controllers, IReadOnl
 public enum NodeKind { Controller, Hub, Device, Port, Unattached }
 
 public sealed record TopologyNode(NodeKind Kind, string? InstanceId, PortData? Port, string? Error,
-    IReadOnlyList<TopologyNode> Children);
+    IReadOnlyList<TopologyNode> Children, string? Name = null);
 
 public static class TopologyBuilder
 {
@@ -45,7 +45,7 @@ public static class TopologyBuilder
             var hubs = bus.Hubs.Where(h => Same(h.ParentId, controller.InstanceId) && placed.Add(h.InstanceId))
                 .ToList();
             roots.Add(new(NodeKind.Controller, controller.InstanceId, null, null,
-                hubs.Select(h => Hub(h, null)).ToList()));
+                hubs.Select(h => Hub(h, null)).ToList(), controller.Name));
         }
 
         // Hubs whose place could not be established are shown apart, not guessed into the tree.

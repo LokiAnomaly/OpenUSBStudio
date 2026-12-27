@@ -31,6 +31,15 @@ public class UsbTests
     }
 
     [Fact]
+    public void An_empty_port_keeps_the_number_that_was_asked_about()
+    {
+        var answer = new byte[35]; // no device, and index 0, as seen on an xHCI root hub
+        var port = Descriptors.ForPort(Descriptors.Connection(answer)!, 7);
+        Assert.Equal(7, port.Number);
+        Assert.Equal(PortStatus.NoDevice, port.Status);
+    }
+
+    [Fact]
     public void SuperSpeed_comes_from_the_v2_flags()
     {
         var v2 = new byte[16];

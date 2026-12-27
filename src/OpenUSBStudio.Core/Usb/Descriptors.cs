@@ -61,6 +61,11 @@ public static class Descriptors
     }
 
     /// <summary>
+    /// The number is the one that was asked about. Hubs can answer with index 0 for an empty port.
+    /// </summary>
+    public static PortData ForPort(PortData answer, int asked) => answer with { Number = asked };
+
+    /// <summary>
     /// USB_NODE_CONNECTION_INFORMATION_EX_V2 flags. The speed field of the older structure does not
     /// show SuperSpeed on its own.
     /// </summary>

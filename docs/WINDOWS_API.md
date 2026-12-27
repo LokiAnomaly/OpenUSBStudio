@@ -14,7 +14,8 @@ tested only against synthetic data. Check them against the SDK headers and on ha
 
 ## Open research questions
 
-1. Which fields Partition events 1001 and 1006 each carry. Fields are read by name and all are optional.
+1. Partition 1006 (version 7) was captured on one PC: it has `Capacity`, `Manufacturer`, `Model`, `Revision`,
+   `BusType` and `ParentId`, and no `FileSystem`. No 1001 record was saved there, so its fields are still unknown.
 2. Whether `FirstInstallDate`, `LastArrivalDate` and `LastRemovalDate` mean what their names suggest.
 3. The `Enum\FTDIBUS` special case in USBDeview. Not implemented.
 4. Whether the diagnostic channels can be read without administrator rights.

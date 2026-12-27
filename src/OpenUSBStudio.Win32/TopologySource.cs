@@ -29,9 +29,11 @@ public sealed class TopologySource : ITopologySource
             if (DriverKey(node) is { } key && CfgMgr.InstanceId(node) is { } id)
                 devices[key] = id;
 
-        var controllers = SetupApi.Interfaces(HostController)
-            .Select(i => CfgMgr.InstanceId(i.DevInst)).OfType<string>()
-            .Select(id => new ControllerData(id)).ToList();
+        var controllers = new List<ControllerData>();
+        foreach (var (_, node) in SetupApi.Interfaces(HostController))
+            if (CfgMgr.InstanceId(node) is { } id)
+                controllers.Add(new(id, Text(node, PropertyNames.FriendlyName)
+                    ?? Text(node, PropertyNames.DeviceDescription)));
 
         var hubs = new List<HubData>();
         foreach (var (path, node) in SetupApi.Interfaces(Hub))
@@ -43,6 +45,12 @@ public sealed class TopologySource : ITopologySource
             hubs.Add(new(id, parent, DriverKey(node), ports, error));
         }
         return new(controllers, hubs, devices);
+    }
+
+    private static string? Text(uint node, string name)
+    {
+        var property = DeviceProperties.All.First(p => p.Name == name);
+        return CfgMgr.Property(node, name, property.Key, property.KeyName).Value;
     }
 
     private static string? DriverKey(uint node) =>
@@ -72,6 +80,7 @@ public sealed class TopologySource : ITopologySource
         var answer = Kernel.Ioctl(hub, ConnectionInformationEx, request, out var error);
         if (answer is null || Descriptors.Connection(answer) is not { } port)
             return new(number, PortStatus.Unknown, Error: new Win32Exception(error).Message);
+        port = Descriptors.ForPort(port, number);
 
         var v2 = Request(number, 16);
         BinaryPrimitives.WriteUInt32LittleEndian(v2.AsSpan(4), 16); // Length

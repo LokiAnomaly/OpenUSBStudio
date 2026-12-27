@@ -120,12 +120,12 @@ public sealed class TopologyViewModel : PageViewModel
 
     private TreeItem Item(TopologyNode node)
     {
-        var name = node.InstanceId is { } id ? Find(id)?.Name ?? id : node.Kind switch
+        var name = node.Name ?? (node.InstanceId is { } id ? Find(id)?.Name ?? id : node.Kind switch
         {
             NodeKind.Unattached => "Hubs with an unknown position",
             NodeKind.Port => "Empty",
             _ => "Unidentified device",
-        };
+        });
         var port = node.Port;
         return new TreeItem
         {
