@@ -4,5 +4,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\OpenUSBStudio.Core\OpenUSBStudio.Core.csproj"/>
+    <EmbeddedResource Include="usb.ids" LogicalName="usb.ids"/>
   </ItemGroup>
 </Project>

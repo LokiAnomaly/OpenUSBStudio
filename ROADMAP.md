@@ -2,7 +2,8 @@
 
 As of 27 December 2026.
 
-Each phase must build, pass its tests and be checked on a real Windows PC before the next one starts.
+Phases 3 to 8 were written in one pass, ahead of hardware checks. Work through
+[the hardware checklist](docs/TESTING.md) before adding features.
 
 ## Status
 
@@ -11,13 +12,13 @@ Each phase must build, pass its tests and be checked on a real Windows PC before
 | 0 | Repository and research assessment | Done |
 | 1 | Application shell | Done. Runs on Windows |
 | 2 | Domain model and storage | Done. CI is green |
-| 3 | Device inventory | Next |
-| 4 | Topology and inspector | Planned |
-| 5 | Live monitor | Planned |
-| 6 | Storage history | Planned |
-| 7 | Diagnostics and management | Planned |
-| 8 | Speed test and export | Planned |
-| 9 | Hardening and release | Planned |
+| 3 | Device inventory | Written, not checked on hardware |
+| 4 | Topology and inspector | Written, not checked on hardware |
+| 5 | Live monitor | Written, not checked on hardware |
+| 6 | Storage history | Written, not checked on hardware |
+| 7 | Diagnostics and management | Written, not checked on hardware |
+| 8 | Speed test and export | Written, not checked on hardware |
+| 9 | Hardening and release | Documentation started; testing and packaging open |
 
 ## Phase 3: device inventory
 

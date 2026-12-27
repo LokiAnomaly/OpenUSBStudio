@@ -11,6 +11,8 @@ public interface IObservationRepository
 {
     Task AddAsync(DeviceObservation observation, CancellationToken ct = default);
     Task<IReadOnlyList<DeviceObservation>> GetAsync(DeviceIdentity identity, CancellationToken ct = default);
+    /// <summary>Records that a known device was observed again, unchanged.</summary>
+    Task TouchAsync(DeviceIdentity identity, DateTimeOffset seenUtc, CancellationToken ct = default);
     /// <summary>First and last time this application observed each device. Not connection times.</summary>
     Task<IReadOnlyList<DeviceHistory>> GetDevicesAsync(CancellationToken ct = default);
 }

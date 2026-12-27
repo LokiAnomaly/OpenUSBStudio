@@ -1,0 +1,16 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.InspectorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Title}" Text="Inspector"/>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="0,0,12,0"/>
+      <TextBlock Style="{StaticResource BodyStrong}" VerticalAlignment="Center" Text="{Binding Heading, Mode=OneWay}"/>
+    </WrapPanel>
+    <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Caption}"
+               Text="Point at a value to see which source reported it."/>
+    <controls:PropertyList ItemsSource="{Binding Properties, Mode=OneWay}"/>
+  </DockPanel>
+</UserControl>

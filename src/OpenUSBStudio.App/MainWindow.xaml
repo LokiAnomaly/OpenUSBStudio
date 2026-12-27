@@ -3,9 +3,31 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls"
         xmlns:vm="clr-namespace:OpenUSBStudio.Presentation;assembly=OpenUSBStudio.Presentation"
+        xmlns:views="clr-namespace:OpenUSBStudio.Desktop.Views"
         Title="OpenUSB Studio" Width="1200" Height="760" MinWidth="820" MinHeight="560"
         WindowStartupLocation="CenterScreen" FontFamily="{StaticResource UiFont}" FontSize="14">
   <Window.Resources>
+    <DataTemplate DataType="{x:Type vm:OverviewViewModel}">
+      <views:OverviewView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:DiagnosticsViewModel}">
+      <views:DiagnosticsView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:StorageHistoryViewModel}">
+      <views:StorageHistoryView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:LiveMonitorViewModel}">
+      <views:LiveMonitorView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:TopologyViewModel}">
+      <views:TopologyView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:InspectorViewModel}">
+      <views:InspectorView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
+      <views:InventoryView/>
+    </DataTemplate>
     <DataTemplate DataType="{x:Type vm:PlannedPageViewModel}">
       <StackPanel>
         <TextBlock Style="{StaticResource Title}" Text="{Binding Title, Mode=OneWay}"/>
@@ -17,7 +39,10 @@
         </Border>
       </StackPanel>
     </DataTemplate>
-    <DataTemplate DataType="{x:Type vm:AboutPageViewModel}">
+    <DataTemplate DataType="{x:Type vm:SpeedTestViewModel}">
+      <views:SpeedTestView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:AboutViewModel}">
       <StackPanel>
         <TextBlock Style="{StaticResource Title}" Text="About"/>
         <Border Style="{StaticResource Card}">
@@ -28,6 +53,20 @@
             </TextBlock>
             <TextBlock Style="{StaticResource Caption}"
                        Text="Copyright © 2026 LokiAnomaly. Open source (GPL-3.0-or-later), without any warranty."/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Style="{StaticResource BodyStrong}" Text="Data"/>
+            <TextBlock Style="{StaticResource Caption}"
+                       Text="The history database and logs contain device serial numbers. Treat them as personal data."/>
+            <TextBox IsReadOnly="True" Margin="0,8" Text="{Binding DataFolder, Mode=OneWay}"
+                     AutomationProperties.Name="Data folder"/>
+            <TextBlock Style="{StaticResource Caption}" Text="{Binding UsbIdsVersion, Mode=OneWay}" Margin="0,0,0,8"/>
+            <WrapPanel>
+              <Button Content="Import newer usb.ids…" Command="{Binding ImportUsbIdsCommand}" Margin="0,0,8,0"/>
+              <Button Content="Clear history…" Command="{Binding ClearHistoryCommand}"/>
+            </WrapPanel>
           </StackPanel>
         </Border>
       </StackPanel>

@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.StorageHistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Title}" Text="Storage history"/>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="Read logs" Command="{Binding RefreshCommand}" Margin="0,0,8,0"/>
+      <Button Content="Open .evtx file…" Command="{Binding OpenFileCommand}" Margin="0,0,8,0"/>
+      <Button Content="Export…" Command="{Binding ExportCommand}" Margin="0,0,8,0"/>
+      <Button Content="Copy event XML" Command="{Binding CopyXmlCommand}" Margin="0,0,16,0"/>
+      <CheckBox Content="USB only" IsChecked="{Binding UsbOnly}"/>
+      <ProgressBar Width="80" Height="4" Margin="12,0" VerticalAlignment="Center" IsIndeterminate="True"
+                   Visibility="{Binding IsBusy, Converter={StaticResource Visible}}"/>
+    </WrapPanel>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="0,0,0,8" Text="{Binding Status, Mode=OneWay}"/>
+    <Expander DockPanel.Dock="Bottom" Header="Original event XML">
+      <TextBox Text="{Binding SelectedXml, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Height="160"
+               VerticalScrollBarVisibility="Auto" FontFamily="Consolas" AutomationProperties.Name="Event XML"/>
+    </Expander>
+    <controls:TableView DataContext="{Binding Table}"/>
+  </DockPanel>
+</UserControl>

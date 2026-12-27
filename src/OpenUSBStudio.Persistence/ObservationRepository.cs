@@ -36,6 +36,16 @@ public sealed class ObservationRepository(Database database) : IObservationRepos
         transaction.Commit();
     }, ct);
 
+    public Task TouchAsync(DeviceIdentity identity, DateTimeOffset seenUtc, CancellationToken ct = default) =>
+        Task.Run(() =>
+        {
+            using var connection = database.Open();
+            Sql.Execute(connection, null, """
+                UPDATE devices SET last_seen_utc = max(last_seen_utc, $p2)
+                WHERE machine_id = $p0 AND instance_id = $p1
+                """, identity.MachineId, identity.InstanceId, seenUtc);
+        }, ct);
+
     public Task<IReadOnlyList<DeviceObservation>> GetAsync(DeviceIdentity identity, CancellationToken ct = default) =>
         Task.Run<IReadOnlyList<DeviceObservation>>(() =>
         {

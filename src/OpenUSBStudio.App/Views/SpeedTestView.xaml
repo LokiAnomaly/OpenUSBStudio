@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.SpeedTestView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Title}" Text="Speed test"/>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="0,0,0,8"
+               Text="Writes a temporary file to the drive you choose, reads it back and deletes it. Results stay on this computer."/>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <ComboBox ItemsSource="{Binding Volumes, Mode=OneWay}" SelectedItem="{Binding SelectedVolume}"
+                DisplayMemberPath="Label" MinWidth="280" Margin="0,0,8,0" AutomationProperties.Name="USB volume"/>
+      <ComboBox ItemsSource="{Binding Sizes, Mode=OneWay}" SelectedItem="{Binding SizeMegabytes}" ItemStringFormat="{}{0} MiB"
+                MinWidth="110" Margin="0,0,8,0" AutomationProperties.Name="Test size"/>
+      <Button Content="Start…" Command="{Binding StartCommand}" Margin="0,0,8,0"/>
+      <Button Content="Cancel" Command="{Binding CancelCommand}" Margin="0,0,8,0"/>
+      <Button Content="Refresh drives" Command="{Binding RefreshCommand}" Margin="0,0,8,0"/>
+      <Button Content="Export…" Command="{Binding ExportCommand}"/>
+    </WrapPanel>
+    <ProgressBar DockPanel.Dock="Top" Height="4" Maximum="1" Value="{Binding Progress, Mode=OneWay}"/>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="0,4,0,8" Text="{Binding Status, Mode=OneWay}"/>
+    <controls:TableView DataContext="{Binding Table}"/>
+  </DockPanel>
+</UserControl>

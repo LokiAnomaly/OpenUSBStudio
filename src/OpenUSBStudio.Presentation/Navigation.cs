@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 namespace OpenUSBStudio.Presentation;
 
-public interface INavigationService
+/// <summary>Lets a page send the user to another one.</summary>
+public interface INavigator
+{
+    void NavigateTo(PageId id);
+}
+
+public interface INavigationService : INavigator
 {
     IReadOnlyList<PageViewModel> Pages { get; }
     PageViewModel Current { get; }
     event EventHandler? CurrentChanged;
-    void NavigateTo(PageId id);
 }
 
 public sealed class NavigationService : INavigationService

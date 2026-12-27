@@ -44,4 +44,20 @@ public static class PropertyNames
     public const string InfPath = nameof(InfPath);
     public const string IsPresent = nameof(IsPresent);
     public const string IsDisabled = nameof(IsDisabled);
+    public const string ProblemCode = nameof(ProblemCode);
+    public const string Parent = nameof(Parent);
+    public const string Service = nameof(Service);
+    public const string DeviceDescription = nameof(DeviceDescription);
+    public const string BusReportedName = nameof(BusReportedName);
+    public const string Manufacturer = nameof(Manufacturer);
+    public const string DeviceClass = nameof(DeviceClass);
+    public const string CompatibleIds = nameof(CompatibleIds);
+    public const string Location = nameof(Location);
+    public const string DriverDescription = nameof(DriverDescription);
+    public const string DriverVersion = nameof(DriverVersion);
+    public const string DriverProvider = nameof(DriverProvider);
+    public const string InstallDate = nameof(InstallDate);
+    public const string FirstInstallDate = nameof(FirstInstallDate);
+    public const string LastArrivalDate = nameof(LastArrivalDate);
+    public const string LastRemovalDate = nameof(LastRemovalDate);
 }

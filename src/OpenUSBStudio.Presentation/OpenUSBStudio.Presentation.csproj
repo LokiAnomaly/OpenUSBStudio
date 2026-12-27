@@ -4,5 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\OpenUSBStudio.Core\OpenUSBStudio.Core.csproj"/>
+    <ProjectReference Include="..\OpenUSBStudio.Services\OpenUSBStudio.Services.csproj"/>
+    <ProjectReference Include="..\OpenUSBStudio.UsbIds\OpenUSBStudio.UsbIds.csproj"/>
   </ItemGroup>
 </Project>

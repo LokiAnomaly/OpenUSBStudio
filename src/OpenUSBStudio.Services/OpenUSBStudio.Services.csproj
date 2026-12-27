@@ -1,11 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\OpenUSBStudio.Core\OpenUSBStudio.Core.csproj"/>
-    <ProjectReference Include="..\OpenUSBStudio.Win32\OpenUSBStudio.Win32.csproj"/>
-    <ProjectReference Include="..\OpenUSBStudio.Persistence\OpenUSBStudio.Persistence.csproj"/>
     <ProjectReference Include="..\OpenUSBStudio.UsbIds\OpenUSBStudio.UsbIds.csproj"/>
   </ItemGroup>
 </Project>

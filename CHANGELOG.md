@@ -6,3 +6,9 @@
 - One page per module, each marked as not implemented.
 - Domain model with per-value provenance, identity parsing and correlation rules.
 - SQLite schema version 1 and repositories.
+- Device inventory with `usb.ids` names and export to CSV, JSON, XML, HTML and text.
+- USB topology and inspector with descriptors and volumes.
+- Live monitor with history, rotating log and tray option.
+- Storage history from the Partition and Storsvc diagnostic channels and from `.evtx` files.
+- Diagnostics, confirmed device actions, overview, local speed test.
+- None of the above has been verified on Windows hardware.

@@ -9,6 +9,7 @@
         <ResourceDictionary Source="Themes/Cards.xaml"/>
         <ResourceDictionary Source="Themes/Navigation.xaml"/>
       </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="Visible"/>
     </ResourceDictionary>
   </Application.Resources>
 </Application>

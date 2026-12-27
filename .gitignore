@@ -3,3 +3,6 @@ obj/
 publish/
 TestResults/
 *.evtx
+*.db
+*.db-*
+fixtures/

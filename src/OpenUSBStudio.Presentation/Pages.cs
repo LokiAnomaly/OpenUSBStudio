@@ -13,6 +13,12 @@ public abstract class PageViewModel(PageId id, string title, string glyph) : Vie
 
     /// <summary>Character in the Segoe Fluent Icons font.</summary>
     public string Glyph { get; } = glyph;
+
+    private bool _busy;
+    public bool IsBusy { get => _busy; protected set { _busy = value; Raise(); } }
+
+    /// <summary>Called when the page is shown. Failures are thrown to the caller.</summary>
+    public virtual Task LoadAsync() => Task.CompletedTask;
 }
 
 /// <summary>A module that does not work yet. It says so and shows no data.</summary>
@@ -31,24 +37,23 @@ public sealed class AboutPageViewModel(string version) : PageViewModel(PageId.Ab
 
 public static class ModuleCatalog
 {
-    public static IReadOnlyList<PageViewModel> Create(string version) =>
-    [
-        new PlannedPageViewModel(PageId.Overview, "Overview", "\uE80F", 3,
-            "Counts of controllers, hubs and devices, and recent events."),
-        new PlannedPageViewModel(PageId.Topology, "USB topology", "\uE968", 4,
-            "Host controllers, hubs, ports and connected devices."),
-        new PlannedPageViewModel(PageId.Inventory, "Devices", "\uE8FD", 3,
-            "Connected and previously seen USB devices, with export. Device management follows in phase 7."),
-        new PlannedPageViewModel(PageId.Inspector, "Inspector", "\uE721", 4,
-            "Properties, descriptors, driver and evidence for one device."),
-        new PlannedPageViewModel(PageId.StorageHistory, "Storage history", "\uE81C", 6,
-            "USB storage activity recorded in the Windows Event Log."),
-        new PlannedPageViewModel(PageId.LiveMonitor, "Live monitor", "\uE7F4", 5,
-            "Device arrival and removal as it happens."),
-        new PlannedPageViewModel(PageId.Diagnostics, "Diagnostics", "\uE9D9", 7,
-            "Warnings backed by recorded observations."),
-        new PlannedPageViewModel(PageId.SpeedTest, "Speed test", "\uEC4A", 8,
-            "Local read and write throughput of a storage device."),
-        new AboutPageViewModel(version),
-    ];
+    /// <summary>Every page in navigation order. A module without an implementation gets a placeholder.</summary>
+    public static IReadOnlyList<PageViewModel> Create(string version, params PageViewModel[] implemented)
+    {
+        PageViewModel Page(PageId id, string title, string glyph, int phase, string purpose) =>
+            implemented.FirstOrDefault(p => p.Id == id) ?? new PlannedPageViewModel(id, title, glyph, phase, purpose);
+
+        return
+        [
+            Page(PageId.Overview, "Overview", "\uE80F", 7, "Counts of controllers, hubs and devices, and recent events."),
+            Page(PageId.Topology, "USB topology", "\uE968", 4, "Host controllers, hubs, ports and connected devices."),
+            Page(PageId.Inventory, "Devices", "\uE8FD", 3, "Connected and previously seen USB devices."),
+            Page(PageId.Inspector, "Inspector", "\uE721", 4, "Properties and evidence for one device."),
+            Page(PageId.StorageHistory, "Storage history", "\uE81C", 6, "USB storage activity from the Event Log."),
+            Page(PageId.LiveMonitor, "Live monitor", "\uE7F4", 5, "Device arrival and removal as it happens."),
+            Page(PageId.Diagnostics, "Diagnostics", "\uE9D9", 7, "Warnings backed by recorded observations."),
+            Page(PageId.SpeedTest, "Speed test", "\uEC4A", 8, "Local read and write throughput."),
+            implemented.FirstOrDefault(p => p.Id == PageId.About) ?? new AboutPageViewModel(version),
+        ];
+    }
 }

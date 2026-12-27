@@ -38,6 +38,19 @@ public sealed record InstanceId(string Enumerator, string DeviceId, string Suffi
             : null;
     }
 
+    /// <summary>
+    /// The instance ID inside a device interface path such as
+    /// \\?\USB#VID_1234&amp;PID_ABCD#SERIAL#{interface-class}.
+    /// </summary>
+    public static string? FromInterfacePath(string? path)
+    {
+        if (path is null || !path.StartsWith(@"\\?\", StringComparison.Ordinal)) return null;
+        var end = path.LastIndexOf("#{", StringComparison.Ordinal);
+        if (end <= 4) return null;
+        var id = path[4..end].Replace('#', '\\');
+        return TryParse(id) is null ? null : id;
+    }
+
     /// <summary>The revision is in a hardware ID (…&amp;REV_0100), not in a USB instance ID.</summary>
     public static string? RevisionFromHardwareId(string? hardwareId) =>
         hardwareId?.Split('\\', '&')

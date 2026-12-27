@@ -27,6 +27,19 @@ public sealed class PersistenceTests : IDisposable
          new PropertyEvidence("InfPath", null, "CM", ValueOrigin.Derived, Confidence.Low, ReadStatus.AccessDenied, 5)]);
 
     [Fact]
+    public async Task Touching_moves_only_the_last_observed_time_forward()
+    {
+        var repository = new ObservationRepository(Create());
+        await repository.AddAsync(Observation(Id, Noon));
+        await repository.TouchAsync(Id, Noon.AddHours(1));
+        await repository.TouchAsync(Id, Noon.AddHours(-1));
+
+        var history = Assert.Single(await repository.GetDevicesAsync());
+        Assert.Equal(Noon, history.FirstSeenUtc);
+        Assert.Equal(Noon.AddHours(1), history.LastSeenUtc);
+    }
+
+    [Fact]
     public async Task Migrating_twice_is_safe_and_a_newer_schema_is_refused()
     {
         var database = Create();
