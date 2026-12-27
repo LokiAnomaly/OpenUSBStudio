@@ -4,6 +4,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\src\OpenUSBStudio.Persistence\OpenUSBStudio.Persistence.csproj"/>
     <ProjectReference Include="..\..\src\OpenUSBStudio.Presentation\OpenUSBStudio.Presentation.csproj"/>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1"/>
     <PackageReference Include="xunit" Version="2.9.3"/>

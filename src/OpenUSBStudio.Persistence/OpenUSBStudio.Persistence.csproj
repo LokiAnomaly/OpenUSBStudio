@@ -3,6 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15"/>
     <ProjectReference Include="..\OpenUSBStudio.Core\OpenUSBStudio.Core.csproj"/>
   </ItemGroup>
 </Project>
