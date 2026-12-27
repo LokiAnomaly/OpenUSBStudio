@@ -1,0 +1,41 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet test OpenUSBStudio.sln -c Release
+
+      - run: dotnet publish src/OpenUSBStudio.App/OpenUSBStudio.App.csproj -c Release -o out
+
+      - name: Smoke test (load every page)
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          $app = Start-Process out/OpenUSBStudio.exe -ArgumentList '--smoke-test' -PassThru -Wait
+          Get-ChildItem "$env:LOCALAPPDATA/OpenUSBStudio/logs/*.log" -ErrorAction SilentlyContinue | Get-Content
+          exit $app.ExitCode
+
+      - name: Include the license
+        run: Copy-Item LICENSE, THIRD-PARTY-NOTICES.md out
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: OpenUSBStudio
+          path: out
+          if-no-files-found: error

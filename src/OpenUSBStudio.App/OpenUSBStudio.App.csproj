@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>OpenUSBStudio</AssemblyName>
+    <RootNamespace>OpenUSBStudio.Desktop</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF still marks the Fluent ThemeMode API as experimental. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OpenUSBStudio.Presentation\OpenUSBStudio.Presentation.csproj"/>
+    <ProjectReference Include="..\OpenUSBStudio.Services\OpenUSBStudio.Services.csproj"/>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0"/>
+  </ItemGroup>
+</Project>
