@@ -3,9 +3,19 @@
 USB diagnostics and observability for Windows. It aims to show what Windows reports,
 where each value came from, and what is unknown.
 
-**Status: all modules are written; none has been verified on real Windows hardware yet.** The code compiles and
-its hardware-independent tests pass. Treat every reading as unconfirmed until you have worked through the
-[hardware checklist](docs/TESTING.md).
+**Status: first release.** The app runs on Windows, but its readings have not all been checked against the
+[hardware checklist](docs/TESTING.md). Treat them with that in mind.
+
+## Screenshots
+
+<img src="screenshots/overview.webp" alt="Overview page">
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/usbtopology.webp" alt="USB topology page"><br>**USB topology** | <img src="screenshots/devices.webp" alt="Devices page"><br>**Devices** |
+| <img src="screenshots/inspector.webp" alt="Inspector page"><br>**Inspector** | <img src="screenshots/storagehistory.webp" alt="Storage history page"><br>**Storage history** |
+| <img src="screenshots/livemonitor.webp" alt="Live monitor page"><br>**Live monitor** | <img src="screenshots/diagnostics.webp" alt="Diagnostics page"><br>**Diagnostics** |
+| <img src="screenshots/speedtest.webp" alt="Speed test page"><br>**Speed test** | <img src="screenshots/about.webp" alt="About page"><br>**About** |
 
 ## Modules
 
