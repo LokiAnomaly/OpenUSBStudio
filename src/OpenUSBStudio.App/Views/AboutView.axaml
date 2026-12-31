@@ -1,0 +1,70 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.AboutView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel MaxWidth="720" HorizontalAlignment="Left" Margin="0,0,12,0">
+      <TextBlock Classes="page-title" Text="About"/>
+      <Border Classes="card">
+        <DockPanel>
+          <Image DockPanel.Dock="Left" Source="/icon.png" Width="56" Height="56" Margin="0,0,16,0"
+                 VerticalAlignment="Center" AutomationProperties.Name="OpenUSB Studio icon"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Classes="heading" Text="{Binding Version, StringFormat='OpenUSB Studio {0}'}"/>
+            <TextBlock Classes="note"
+                       Text="USB diagnostics and observability for Windows: what Windows reports, where each value came from, and what is unknown."/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel>
+          <TextBlock Classes="heading" Text="Made by Loki &#x394;&#x2207;&#x2206; (LokiAnomaly)"/>
+          <TextBlock Classes="note"
+                     Text="Copyright © 2026 LokiAnomaly. Open source under GPL-3.0-or-later, without any warranty."/>
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel>
+          <TextBlock Classes="heading" Text="Project"/>
+          <TextBlock Classes="note" Margin="0,0,0,8" Text="Source code, builds and issue tracker"/>
+          <Button HorizontalAlignment="Left" Classes="accent" Click="OnOpenProject"
+                  AutomationProperties.Name="Open the project on GitHub"
+                  Content="github.com/LokiAnomaly/OpenUSBStudio"/>
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel>
+          <TextBlock Classes="heading" Text="Data"/>
+          <TextBlock Classes="note"
+                     Text="The history database and logs contain device serial numbers. Treat them as personal data."/>
+          <SelectableTextBlock Margin="0,8" Text="{Binding DataFolder}" TextWrapping="Wrap"
+                               AutomationProperties.Name="Data folder"/>
+          <TextBlock Classes="note" Text="{Binding UsbIdsVersion}" Margin="0,0,0,8"/>
+          <WrapPanel>
+            <Button Content="Open folder" Click="OnOpenData" Margin="0,0,8,0"/>
+            <Button Content="Import newer usb.ids…" Command="{Binding ImportUsbIdsCommand}" Margin="0,0,8,0"/>
+            <Button Content="Clear history…" Command="{Binding ClearHistoryCommand}"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <Expander x:Name="Licenses" Header="Read the licenses" HorizontalAlignment="Stretch">
+        <Border Classes="list" Padding="12">
+          <!-- One item per paragraph, virtualized: the text is thousands of lines long. -->
+          <ScrollViewer MaxHeight="400">
+            <ItemsControl x:Name="LicenseText" Margin="0,0,16,0">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding}" FontSize="12" Margin="0,0,0,12" TextWrapping="Wrap"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Border>
+      </Expander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -100,6 +100,7 @@ public sealed class InventoryViewModel : TablePageViewModel
         get => _connectionFilter;
         set
         {
+            if (value < 0) return; // a list can clear its selection
             _connectionFilter = value;
             Raise();
             Table.Filter = row => value == 0

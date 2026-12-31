@@ -28,7 +28,7 @@ public sealed class StorageHistoryViewModel : TablePageViewModel
         (_history, _inventory) = (history, inventory);
         OpenFileCommand = Run(async () =>
         {
-            if (Ui.PickOpenFile("Event log files|*.evtx") is not { } path) return;
+            if (await Ui.PickOpenFileAsync("Event log files|*.evtx") is not { } path) return;
             Report([await _history.ReadFileAsync(path)]);
             await ShowStoredAsync();
         });

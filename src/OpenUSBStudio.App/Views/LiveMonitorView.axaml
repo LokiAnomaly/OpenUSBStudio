@@ -1,0 +1,21 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.LiveMonitorView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Classes="page-title" Text="Live monitor"/>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="{Binding StartStopText}" Command="{Binding StartStopCommand}" Margin="0,0,8,0"/>
+      <Button Content="Export…" Command="{Binding ExportCommand}" Margin="0,0,8,0"/>
+      <ComboBox ItemsSource="{Binding EventFilters}" SelectedIndex="{Binding EventFilter, Mode=TwoWay}"
+                MinWidth="140" Margin="0,0,16,0" AutomationProperties.Name="Event filter"/>
+      <CheckBox Content="Write log file" IsChecked="{Binding LogToFile, Mode=TwoWay}" Margin="0,0,16,0"
+                ToolTip.Tip="{Binding LogPath}"/>
+      <CheckBox Content="Start on launch" IsChecked="{Binding StartOnLaunch, Mode=TwoWay}" Margin="0,0,16,0"/>
+      <CheckBox Content="Minimize to tray" IsChecked="{Binding MinimizeToTray, Mode=TwoWay}"/>
+    </WrapPanel>
+    <TextBlock DockPanel.Dock="Top" Classes="note" Margin="0,0,0,8" Text="{Binding Status}"/>
+    <controls:RecordTable DataContext="{Binding Table}"/>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,7 @@
+OpenUSB Studio
+Copyright (C) 2026 Loki Δ∇∆ (LokiAnomaly) - https://github.com/LokiAnomaly/OpenUSBStudio
+Licensed under the GNU General Public License, version 3 or (at your option) any later version. See the license text below.
+
+The theme styles, the information bar and the confirmation dialog are adapted from OpenLCR Studio, Copyright (C) 2026 Loki Δ∇∆ (LokiAnomaly), GPL-3.0-or-later - https://github.com/LokiAnomaly/openlcr-studio
+
+No NirSoft code, binaries, icons or other assets are included.

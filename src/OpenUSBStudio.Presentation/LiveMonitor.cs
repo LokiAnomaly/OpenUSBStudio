@@ -55,6 +55,7 @@ public sealed class LiveMonitorViewModel : TablePageViewModel
         get => _filter;
         set
         {
+            if (value < 0) return; // a list can clear its selection
             _filter = value;
             Raise();
             var wanted = value == 1 ? nameof(DeviceEventType.Arrived) : nameof(DeviceEventType.Removed);

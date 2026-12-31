@@ -1,0 +1,19 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Controls.InfoBar"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Border x:Name="Bar" Classes="info" CornerRadius="4" Padding="16,12" BorderThickness="1"
+          BorderBrush="{DynamicResource CardStroke}" AutomationProperties.LiveSetting="Assertive">
+    <DockPanel>
+      <Button DockPanel.Dock="Right" VerticalAlignment="Top" Click="OnDismiss"
+              AutomationProperties.Name="Dismiss" ToolTip.Tip="Dismiss">
+        <TextBlock Classes="glyph" FontSize="12" Text="&#xE711;"/>
+      </Button>
+      <TextBlock x:Name="Glyph" DockPanel.Dock="Left" Classes="glyph" VerticalAlignment="Top" Margin="0,2,12,0"/>
+      <StackPanel Margin="0,0,12,0">
+        <TextBlock x:Name="Heading" Classes="heading"/>
+        <TextBlock x:Name="Message" Classes="body"/>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+</UserControl>

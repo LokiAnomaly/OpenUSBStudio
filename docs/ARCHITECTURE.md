@@ -6,9 +6,9 @@
 | `UsbIds` | net10.0 | `usb.ids` parser and bundled list | nothing |
 | `Persistence` | net10.0 | SQLite schema and repositories | Core |
 | `Services` | net10.0 | Inventory, topology, monitor, history, diagnostics, management, speed test | Core, UsbIds |
-| `Presentation` | net10.0 | View models, no WPF | Core, Services, UsbIds |
+| `Presentation` | net10.0 | View models, no UI framework | Core, Services, UsbIds |
 | `Win32` | net10.0-windows | All P/Invoke | Core |
-| `App` | net10.0-windows | WPF views and composition | all |
+| `App` | net10.0-windows | Avalonia views and composition | all |
 
 Rules that shape the code:
 

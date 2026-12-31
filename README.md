@@ -1,4 +1,4 @@
-# OpenUSB Studio
+# <img src="src/OpenUSBStudio.App/icon.png" alt="" width="32"> OpenUSB Studio
 
 USB diagnostics and observability for Windows. It aims to show what Windows reports,
 where each value came from, and what is unknown.
@@ -26,10 +26,17 @@ On Windows with the .NET 10 SDK:
 
 ```bat
 build.cmd
-publish\OpenUSBStudio.exe
 ```
 
-The published program needs the .NET 10 Desktop Runtime.
+| Output | Needs on the user's computer |
+|---|---|
+| `publish\standalone\OpenUSBStudio.exe` | Nothing |
+| `publish\small\OpenUSBStudio.exe` | .NET 10 Runtime |
+
+Each is a single file: libraries, `usb.ids`, the icon and the license texts are inside it. `build.cmd standalone` or
+`build.cmd small` builds only one. On first start, .NET unpacks the native libraries to a folder under `%TEMP%`.
+
+The interface is built with [Avalonia](https://avaloniaui.net/).
 
 Reading the storage diagnostic channels may need administrator rights. Enable, disable and uninstall ask for
 elevation for that one action. Everything else is meant to work as a standard user.
@@ -43,5 +50,8 @@ Data is kept in `%LOCALAPPDATA%\OpenUSBStudio`. It contains device serial number
 
 ## License
 
-Copyright © 2026 LokiAnomaly. GNU General Public License, version 3 or (at your option)
-any later version. No warranty. See [LICENSE](LICENSE).
+Copyright © 2026 Loki Δ∇∆ (LokiAnomaly). GNU General Public License, version 3 or (at your option)
+any later version. No warranty. See [LICENSE](LICENSE). Licenses of the bundled components are in
+[THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt); the About page shows them too.
+
+Project page: <https://github.com/LokiAnomaly/OpenUSBStudio>

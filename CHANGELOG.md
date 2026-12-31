@@ -2,6 +2,11 @@
 
 ## 0.1.0 (unreleased)
 
+- Interface moved from WPF to Avalonia 12.2.2. The .NET Desktop Runtime is no longer needed.
+- Double-click or Enter on a device opens the Inspector.
+- Semi-transparent panels behind tables, the tree and property lists.
+- App icon. About page with project link and built-in licenses.
+- Standalone and runtime-dependent single-file builds.
 - Application shell: navigation, themes, dependency injection, file logging.
 - One page per module, each marked as not implemented.
 - Domain model with per-value provenance, identity parsing and correlation rules.

@@ -17,7 +17,7 @@
 - Column choice and sort order are not saved between runs. Export follows the column choice, not the sort order.
 - Correlations between instances are stored but not shown.
 - Only the findings of the current diagnostics run are listed.
-- The tray uses the generic system icon.
+- The builds are for x64 Windows only.
 
 **Storage and speed**
 - At most 10,000 records per channel are read, newest first.

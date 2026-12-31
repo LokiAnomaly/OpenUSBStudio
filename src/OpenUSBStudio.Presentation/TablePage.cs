@@ -34,7 +34,7 @@ public abstract class TablePageViewModel : PageViewModel
 
     private async Task ExportAsync()
     {
-        var path = Ui.PickSaveFile($"openusbstudio-{Id.ToString().ToLowerInvariant()}.csv", ExportFilter);
+        var path = await Ui.PickSaveFileAsync($"openusbstudio-{Id.ToString().ToLowerInvariant()}.csv", ExportFilter);
         if (path is null) return;
         var format = Exporter.FromExtension(path);
         // The byte order mark is for Excel, which otherwise misreads non-ASCII CSV.

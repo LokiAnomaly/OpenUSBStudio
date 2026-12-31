@@ -1,0 +1,16 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.DiagnosticsView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Classes="page-title" Text="Diagnostics"/>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="Run checks" Command="{Binding RefreshCommand}" Margin="0,0,8,0"/>
+      <Button Content="Export…" Command="{Binding ExportCommand}"/>
+      <ProgressBar Width="80" MinWidth="80" Height="4" Margin="12,0" VerticalAlignment="Center" IsIndeterminate="True" IsVisible="{Binding IsBusy}"/>
+    </WrapPanel>
+    <TextBlock DockPanel.Dock="Top" Classes="note" Margin="0,0,0,8" Text="{Binding Status}"/>
+    <controls:RecordTable DataContext="{Binding Table}"/>
+  </DockPanel>
+</UserControl>

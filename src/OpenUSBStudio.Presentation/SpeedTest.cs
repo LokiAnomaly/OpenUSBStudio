@@ -44,9 +44,9 @@ public sealed class SpeedTestViewModel : TablePageViewModel
         var found = await Task.Run(_volumes.Volumes);
         var previous = SelectedVolume?.Volume.VolumeId;
         Volumes = found.Where(v => v.IsUsb).Select(v => new VolumeChoice(v)).ToList();
-        SelectedVolume = Volumes.FirstOrDefault(v => v.Volume.VolumeId == previous) ?? Volumes.FirstOrDefault();
         Status = Volumes.Count == 0 ? "No mounted USB volume was found." : "";
         Raise(nameof(Volumes));
+        SelectedVolume = Volumes.FirstOrDefault(v => v.Volume.VolumeId == previous) ?? Volumes.FirstOrDefault();
         Raise(nameof(SelectedVolume));
         Raise(nameof(Status));
     }
@@ -109,7 +109,7 @@ public sealed class AboutViewModel : PageViewModel
         }, e => ui.Notify(Severity.Critical, "History", e.Message));
         ImportUsbIdsCommand = new AsyncCommand(async () =>
         {
-            if (ui.PickOpenFile("usb.ids|*.ids;*.txt|All files|*.*") is not { } path) return;
+            if (await ui.PickOpenFileAsync("usb.ids|*.ids;*.txt|All files|*.*") is not { } path) return;
             var database = await Task.Run(() =>
             {
                 using var reader = new StreamReader(path);
@@ -125,6 +125,7 @@ public sealed class AboutViewModel : PageViewModel
     }
 
     private readonly DeviceInventoryService _inventory;
+    public const string ProjectUrl = "https://github.com/LokiAnomaly/OpenUSBStudio";
     public string Version { get; }
     public string DataFolder { get; }
     public string UsbIdsVersion => $"usb.ids {_inventory.UsbIds.Version}";

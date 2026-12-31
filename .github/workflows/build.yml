@@ -21,21 +21,33 @@ jobs:
 
       - run: dotnet test OpenUSBStudio.sln -c Release
 
-      - run: dotnet publish src/OpenUSBStudio.App/OpenUSBStudio.App.csproj -c Release -o out
+      - name: Publish (standalone exe)
+        run: dotnet publish src/OpenUSBStudio.App -c Release -r win-x64 --self-contained true -p:DebugType=none -o out/standalone
 
-      - name: Smoke test (load every page)
+      - name: Publish (needs the .NET Runtime)
+        run: dotnet publish src/OpenUSBStudio.App -c Release -r win-x64 --self-contained false -p:DebugType=none -o out/small
+
+      - name: Smoke test both builds (load every page)
         shell: pwsh
-        timeout-minutes: 3
+        timeout-minutes: 5
         run: |
-          $app = Start-Process out/OpenUSBStudio.exe -ArgumentList '--smoke-test' -PassThru -Wait
-          Get-ChildItem "$env:LOCALAPPDATA/OpenUSBStudio/logs/*.log" -ErrorAction SilentlyContinue | Get-Content
-          exit $app.ExitCode
-
-      - name: Include the license
-        run: Copy-Item LICENSE, THIRD-PARTY-NOTICES.md out
+          foreach ($build in 'standalone', 'small') {
+            $p = Start-Process "out/$build/OpenUSBStudio.exe" -ArgumentList '--smoke-test' -PassThru -RedirectStandardError "$build.log"
+            $null = $p.Handle
+            if (-not $p.WaitForExit(90000)) { $p.Kill(); Get-Content "$build.log"; throw "$build did not finish starting." }
+            Get-Content "$build.log"
+            Get-ChildItem "$env:LOCALAPPDATA/OpenUSBStudio/logs/*.log" -ErrorAction SilentlyContinue | Get-Content
+            if ($p.ExitCode -ne 0) { throw "$build failed (exit code $($p.ExitCode))." }
+          }
 
       - uses: actions/upload-artifact@v7
         with:
           name: OpenUSBStudio
-          path: out
+          path: out/standalone
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: OpenUSBStudio-small
+          path: out/small
           if-no-files-found: error

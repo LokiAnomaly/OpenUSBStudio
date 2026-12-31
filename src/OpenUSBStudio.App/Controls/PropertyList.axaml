@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Name and value; the tooltip says where the value came from. -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Controls.PropertyList"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Border Classes="list">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+      <ItemsControl x:Name="Items" Margin="12,12,12,4">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Margin="0,0,0,8" Background="Transparent">
+              <ToolTip.Tip>
+                <StackPanel MaxWidth="480">
+                  <TextBlock Classes="body" Text="{Binding Source}"/>
+                  <TextBlock Classes="body" Text="{Binding Quality}"/>
+                </StackPanel>
+              </ToolTip.Tip>
+              <TextBlock Classes="note" Text="{Binding Name}"/>
+              <SelectableTextBlock Text="{Binding Value}" TextWrapping="Wrap"
+                                   AutomationProperties.Name="{Binding Name}"/>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Border>
+</UserControl>

@@ -1,0 +1,70 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<Window x:Class="OpenUSBStudio.Desktop.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls"
+        xmlns:views="clr-namespace:OpenUSBStudio.Desktop.Views"
+        xmlns:vm="clr-namespace:OpenUSBStudio.Presentation;assembly=OpenUSBStudio.Presentation"
+        Title="OpenUSB Studio" Icon="/app.ico" Width="1200" Height="760" MinWidth="820" MinHeight="560"
+        TransparencyLevelHint="Mica" TransparencyBackgroundFallback="{DynamicResource WindowFallback}"
+        WindowStartupLocation="CenterScreen" FontSize="14">
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:OverviewViewModel"><views:OverviewView/></DataTemplate>
+    <DataTemplate DataType="vm:TopologyViewModel"><views:TopologyView/></DataTemplate>
+    <DataTemplate DataType="vm:InventoryViewModel"><views:InventoryView/></DataTemplate>
+    <DataTemplate DataType="vm:InspectorViewModel"><views:InspectorView/></DataTemplate>
+    <DataTemplate DataType="vm:StorageHistoryViewModel"><views:StorageHistoryView/></DataTemplate>
+    <DataTemplate DataType="vm:LiveMonitorViewModel"><views:LiveMonitorView/></DataTemplate>
+    <DataTemplate DataType="vm:DiagnosticsViewModel"><views:DiagnosticsView/></DataTemplate>
+    <DataTemplate DataType="vm:SpeedTestViewModel"><views:SpeedTestView/></DataTemplate>
+    <DataTemplate DataType="vm:AboutViewModel"><views:AboutView/></DataTemplate>
+    <DataTemplate DataType="vm:PlannedPageViewModel">
+      <StackPanel>
+        <TextBlock Classes="page-title" Text="{Binding Title}"/>
+        <Border Classes="card">
+          <StackPanel>
+            <TextBlock Classes="heading" Text="{Binding Status}"/>
+            <TextBlock Classes="note" Text="{Binding Purpose}"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid>
+    <Grid x:Name="Shell">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="220" MinWidth="160" MaxWidth="360"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition/>
+      </Grid.ColumnDefinitions>
+
+      <ListBox Classes="nav" Margin="4,8" BorderThickness="0" Background="Transparent" AutomationProperties.Name="Pages"
+               ItemsSource="{Binding Pages}" SelectedItem="{Binding SelectedPage, Mode=TwoWay}">
+        <ListBox.Styles>
+          <Style Selector="ListBoxItem">
+            <Setter Property="AutomationProperties.Name" Value="{Binding Title}"/>
+          </Style>
+        </ListBox.Styles>
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="glyph" Text="{Binding Glyph}" Margin="0,0,12,0"/>
+              <TextBlock Text="{Binding Title}"/>
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <GridSplitter Grid.Column="1" Width="4" Background="Transparent" AutomationProperties.Name="Resize navigation"/>
+
+      <!-- No shared ScrollViewer or width cap: tables and trees scroll themselves. -->
+      <DockPanel Grid.Column="2" Margin="20,16,24,16">
+        <controls:InfoBar x:Name="Info" DockPanel.Dock="Bottom" Margin="0,8,0,0" IsVisible="False"/>
+        <ContentControl Content="{Binding SelectedPage}" Focusable="False"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+      </DockPanel>
+    </Grid>
+    <controls:ConfirmDialog x:Name="Confirm" IsVisible="False"/>
+  </Grid>
+</Window>

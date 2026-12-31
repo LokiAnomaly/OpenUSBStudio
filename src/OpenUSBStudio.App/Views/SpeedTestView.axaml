@@ -1,0 +1,29 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.SpeedTestView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Classes="page-title" Text="Speed test"/>
+    <TextBlock DockPanel.Dock="Top" Classes="note" Margin="0,0,0,8"
+               Text="Writes a temporary file to the drive you choose, reads it back and deletes it. Results stay on this computer."/>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <ComboBox ItemsSource="{Binding Volumes}" SelectedItem="{Binding SelectedVolume, Mode=TwoWay}"
+                DisplayMemberBinding="{Binding Label}" MinWidth="280" Margin="0,0,8,0"
+                AutomationProperties.Name="USB volume"/>
+      <ComboBox ItemsSource="{Binding Sizes}" SelectedItem="{Binding SizeMegabytes, Mode=TwoWay}"
+                MinWidth="110" Margin="0,0,8,0" AutomationProperties.Name="Test size">
+        <ComboBox.ItemTemplate>
+          <DataTemplate><TextBlock Text="{Binding ., StringFormat='{}{0} MiB'}"/></DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <Button Content="Start…" Command="{Binding StartCommand}" Margin="0,0,8,0"/>
+      <Button Content="Cancel" Command="{Binding CancelCommand}" Margin="0,0,8,0"/>
+      <Button Content="Refresh drives" Command="{Binding RefreshCommand}" Margin="0,0,8,0"/>
+      <Button Content="Export…" Command="{Binding ExportCommand}"/>
+    </WrapPanel>
+    <ProgressBar DockPanel.Dock="Top" MinHeight="4" Height="4" Maximum="1" Value="{Binding Progress}"/>
+    <TextBlock DockPanel.Dock="Top" Classes="note" Margin="0,4,0,8" Text="{Binding Status}"/>
+    <controls:RecordTable DataContext="{Binding Table}"/>
+  </DockPanel>
+</UserControl>

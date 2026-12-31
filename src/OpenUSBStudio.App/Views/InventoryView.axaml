@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.InventoryView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Classes="page-title" Text="Devices"/>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="0,0,8,0"/>
+      <Button Content="Export…" Command="{Binding ExportCommand}" Margin="0,0,8,0"/>
+      <ComboBox ItemsSource="{Binding ConnectionFilters}" SelectedIndex="{Binding ConnectionFilter, Mode=TwoWay}"
+                MinWidth="200" AutomationProperties.Name="Connection filter"/>
+      <ProgressBar Width="80" MinWidth="80" Height="4" Margin="12,0" VerticalAlignment="Center" IsIndeterminate="True" IsVisible="{Binding IsBusy}"/>
+    </WrapPanel>
+    <TextBlock DockPanel.Dock="Bottom" Classes="note" Margin="0,4,0,0"
+               Text="Double-click a device to open it in the Inspector."/>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="2*" MinWidth="300"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*" MinWidth="220"/>
+      </Grid.ColumnDefinitions>
+      <controls:RecordTable x:Name="Devices" DataContext="{Binding Table}"/>
+      <GridSplitter Grid.Column="1" Width="8" Background="Transparent" AutomationProperties.Name="Resize details"/>
+      <controls:PropertyList Grid.Column="2" ItemsSource="{Binding SelectedProperties}"/>
+    </Grid>
+  </DockPanel>
+</UserControl>

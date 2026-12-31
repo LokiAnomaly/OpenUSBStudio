@@ -6,7 +6,7 @@
 dotnet test OpenUSBStudio.sln -c Release
 ```
 
-CI also publishes the app and runs `--smoke-test`, which loads every page and its data.
+CI also publishes both builds and runs `--smoke-test` on each, which loads every page and its data.
 
 ## Hardware checklist
 
@@ -28,3 +28,6 @@ mouse, or on the system drive.**
 | 11 | Uninstall a spare device, replug it | Confirmation first; Windows installs it again |
 | 12 | Speed test, finished and cancelled | Plausible figures; no `.tmp` file left |
 | 13 | Light and dark theme, 150 % scaling, minimise to tray | Readable and usable |
+| 14 | Devices: double-click a row, and press Enter on one | Inspector opens for that device |
+| 15 | Every table: sort by a header, resize, hide columns, scroll sideways | Headers stay aligned with cells |
+| 16 | Export, choosing each file type | File has the chosen extension and format |

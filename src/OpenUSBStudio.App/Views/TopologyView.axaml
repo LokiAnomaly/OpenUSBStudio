@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.TopologyView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Classes="page-title" Text="USB topology"/>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="0,0,8,0"/>
+      <Button Content="Expand all" Command="{Binding ExpandCommand}" Margin="0,0,8,0"/>
+      <Button Content="Collapse all" Command="{Binding CollapseCommand}" Margin="0,0,8,0"/>
+      <Button Content="Inspect" Command="{Binding InspectCommand}"/>
+    </WrapPanel>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="2*" MinWidth="300"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*" MinWidth="220"/>
+      </Grid.ColumnDefinitions>
+      <Border Classes="list">
+        <TreeView ItemsSource="{Binding Roots}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+                  Background="Transparent" AutomationProperties.Name="USB tree">
+          <TreeView.Styles>
+            <Style Selector="TreeViewItem">
+              <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+            </Style>
+          </TreeView.Styles>
+          <TreeView.ItemTemplate>
+            <TreeDataTemplate ItemsSource="{Binding Children}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding Label}" VerticalAlignment="Center"/>
+                <TextBlock Classes="note" Text="{Binding Detail}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </TreeDataTemplate>
+          </TreeView.ItemTemplate>
+        </TreeView>
+      </Border>
+      <GridSplitter Grid.Column="1" Width="8" Background="Transparent" AutomationProperties.Name="Resize details"/>
+      <controls:PropertyList Grid.Column="2" ItemsSource="{Binding SelectedProperties}"/>
+    </Grid>
+  </DockPanel>
+</UserControl>

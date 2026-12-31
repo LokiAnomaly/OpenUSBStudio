@@ -2,24 +2,41 @@
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
     <OutputType>WinExe</OutputType>
-    <UseWPF>true</UseWPF>
-    <!-- Only for the notification area icon. -->
-    <UseWindowsForms>true</UseWindowsForms>
+    <RollForward>LatestMajor</RollForward>
     <AssemblyName>OpenUSBStudio</AssemblyName>
     <RootNamespace>OpenUSBStudio.Desktop</RootNamespace>
+    <StartupObject>OpenUSBStudio.Desktop.Program</StartupObject>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <!-- WPF still marks the Fluent ThemeMode API as experimental. -->
-    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
-  <ItemGroup>
-    <Using Remove="System.Windows.Forms"/>
-    <Using Remove="System.Drawing"/>
-  </ItemGroup>
+  <!-- A publish for a runtime is always one file, with or without .NET inside. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\OpenUSBStudio.Presentation\OpenUSBStudio.Presentation.csproj"/>
     <ProjectReference Include="..\OpenUSBStudio.Services\OpenUSBStudio.Services.csproj"/>
     <ProjectReference Include="..\OpenUSBStudio.Win32\OpenUSBStudio.Win32.csproj"/>
     <ProjectReference Include="..\OpenUSBStudio.Persistence\OpenUSBStudio.Persistence.csproj"/>
+    <PackageReference Include="Avalonia" Version="12.2.2"/>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2"/>
+    <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.2"/>
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0"/>
   </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="app.ico"/>
+    <AvaloniaResource Include="icon.png"/>
+    <!-- Shown on the About page. -->
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="LICENSE"/>
+    <EmbeddedResource Include="..\..\NOTICE.txt" LogicalName="NOTICE.txt"/>
+    <EmbeddedResource Include="..\..\THIRD-PARTY-LICENSES.txt" LogicalName="THIRD-PARTY-LICENSES.txt"/>
+  </ItemGroup>
+  <!-- SkiaSharp and HarfBuzzSharp ship large native debug symbols. DebugType=none does not remove them. -->
+  <Target Name="RemovePublishedSymbols" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'"/>
+    </ItemGroup>
+  </Target>
 </Project>

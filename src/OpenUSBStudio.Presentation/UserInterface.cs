@@ -5,8 +5,8 @@ namespace OpenUSBStudio.Presentation;
 public interface IUserInterface
 {
     Task<bool> ConfirmAsync(string title, string message, string acknowledgement, string action);
-    string? PickSaveFile(string suggestedName, string filter);
-    string? PickOpenFile(string filter);
+    Task<string?> PickSaveFileAsync(string suggestedName, string filter);
+    Task<string?> PickOpenFileAsync(string filter);
     void Notify(Severity severity, string title, string message);
     void Copy(string text);
     /// <summary>Runs on the UI thread. Used for events that arrive on other threads.</summary>

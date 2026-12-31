@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<UserControl x:Class="OpenUSBStudio.Desktop.Views.StorageHistoryView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Classes="page-title" Text="Storage history"/>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Content="Read logs" Command="{Binding RefreshCommand}" Margin="0,0,8,0"/>
+      <Button Content="Open .evtx file…" Command="{Binding OpenFileCommand}" Margin="0,0,8,0"/>
+      <Button Content="Export…" Command="{Binding ExportCommand}" Margin="0,0,8,0"/>
+      <Button Content="Copy event XML" Command="{Binding CopyXmlCommand}" Margin="0,0,16,0"/>
+      <CheckBox Content="USB only" IsChecked="{Binding UsbOnly, Mode=TwoWay}"/>
+      <ProgressBar Width="80" MinWidth="80" Height="4" Margin="12,0" VerticalAlignment="Center" IsIndeterminate="True" IsVisible="{Binding IsBusy}"/>
+    </WrapPanel>
+    <TextBlock DockPanel.Dock="Top" Classes="note" Margin="0,0,0,8" Text="{Binding Status}"/>
+    <Expander DockPanel.Dock="Bottom" Header="Original event XML" HorizontalAlignment="Stretch" Margin="0,8,0,0">
+      <TextBox Text="{Binding SelectedXml, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Height="160"
+               FontFamily="Cascadia Mono, Consolas" AutomationProperties.Name="Event XML"/>
+    </Expander>
+    <controls:RecordTable DataContext="{Binding Table}"/>
+  </DockPanel>
+</UserControl>
