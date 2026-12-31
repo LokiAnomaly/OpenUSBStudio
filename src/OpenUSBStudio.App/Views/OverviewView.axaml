@@ -9,13 +9,42 @@
       <Button Content="Refresh" Command="{Binding RefreshCommand}"/>
       <ProgressBar Width="80" MinWidth="80" Height="4" Margin="12,0" VerticalAlignment="Center" IsIndeterminate="True" IsVisible="{Binding IsBusy}"/>
     </WrapPanel>
-    <Grid>
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" MinWidth="220"/>
-        <ColumnDefinition Width="2*"/>
-      </Grid.ColumnDefinitions>
-      <controls:PropertyList ItemsSource="{Binding Facts}" Margin="0,0,16,0"/>
-      <controls:RecordTable Grid.Column="1" DataContext="{Binding Table}"/>
-    </Grid>
+    <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Counts}" Margin="0,0,-8,0">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><UniformGrid Columns="6"/></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Border Classes="card" Margin="0,0,8,8" Padding="12" ToolTip.Tip="{Binding Source}">
+            <StackPanel>
+              <TextBlock Text="{Binding Value}" FontSize="28" FontWeight="SemiBold"
+                         FontFamily="{StaticResource DisplayFont}"/>
+              <TextBlock Classes="note" Text="{Binding Name}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding States}" Margin="0,0,-8,8">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Border Classes="card" Margin="0,0,8,8" Padding="12" ToolTip.Tip="{Binding Source}">
+            <StackPanel>
+              <TextBlock Classes="note" Text="{Binding Name}"/>
+              <TextBlock Classes="heading" Text="{Binding Value}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <TextBlock DockPanel.Dock="Top" Classes="heading" FontSize="16" Margin="0,0,0,8" Text="Recent events"/>
+    <TextBlock DockPanel.Dock="Top" Classes="note" Margin="0,0,0,8" IsVisible="{Binding HasNoEvents}"
+               Text="No events recorded yet. Start monitoring on the Live monitor page to record arrivals and removals."/>
+    <TextBlock DockPanel.Dock="Bottom" Classes="note" Margin="0,4,0,0"
+               Text="Double-click an event to open the device in the Inspector."/>
+    <controls:RecordTable x:Name="Recent" DataContext="{Binding Table}"/>
   </DockPanel>
 </UserControl>

@@ -49,16 +49,31 @@ public sealed class OverviewViewModel : TablePageViewModel
     private readonly IEventRepository _events;
     private readonly IFindingRepository _findings;
     private readonly MonitorService _monitor;
+    private readonly DeviceSelection _selection;
+    private readonly INavigator _navigator;
 
     public OverviewViewModel(DeviceInventoryService inventory, TopologyService topology, IEventRepository events,
-        IFindingRepository findings, MonitorService monitor, IUserInterface ui)
+        IFindingRepository findings, MonitorService monitor, DeviceSelection selection, INavigator navigator,
+        IUserInterface ui)
         : base(PageId.Overview, "Overview", "\uE80F", ui, new TableViewModel(
-            ("time", "Time", true), ("event", "Recent event", true), ("device", "Device", true)))
+            ("time", "Time", true), ("event", "Event", true), ("device", "Device", true)))
     {
         (_inventory, _topology, _events, _findings, _monitor) = (inventory, topology, events, findings, monitor);
+        (_selection, _navigator) = (selection, navigator);
     }
 
-    public IReadOnlyList<PropertyRow> Facts { get; private set; } = [];
+    /// <summary>Device counts, shown as large numbers.</summary>
+    public IReadOnlyList<PropertyRow> Counts { get; private set; } = [];
+    public IReadOnlyList<PropertyRow> States { get; private set; } = [];
+    public bool HasNoEvents { get; private set; }
+
+    /// <summary>Opens the device of the selected event in the Inspector.</summary>
+    public void InspectSelected()
+    {
+        if (Table.SelectedRow?.Tag is not DeviceIdentity identity) return;
+        _selection.Selected = identity;
+        _navigator.NavigateTo(PageId.Inspector);
+    }
 
     public override async Task LoadAsync()
     {
@@ -75,27 +90,34 @@ public sealed class OverviewViewModel : TablePageViewModel
             var findings = await _findings.GetAllAsync();
 
             static PropertyRow Fact(string name, object value, string source) => new(name, $"{value}", source, "");
-            Facts =
+            Counts =
             [
+                Fact("Connected USB devices", connected.Count(r => IsUsb(r)), "SetupAPI (USB device nodes)"),
+                Fact("Storage devices", connected.Count(r => r.Device.Identity.InstanceId
+                    .StartsWith("USBSTOR\\", StringComparison.OrdinalIgnoreCase)), "SetupAPI (USBSTOR), connected"),
                 Fact("Host controllers", nodes.Count(n => n.Kind == NodeKind.Controller), "Device interfaces"),
                 Fact("Root hubs", root, "Hub interfaces"),
                 Fact("External hubs", hubs.Count - root, "Hub interfaces"),
-                Fact("Connected USB device nodes", connected.Count(r => IsUsb(r)), "SetupAPI"),
-                Fact("Connected storage devices", connected.Count(r => r.Device.Identity.InstanceId
-                    .StartsWith("USBSTOR\\", StringComparison.OrdinalIgnoreCase)), "SetupAPI (USBSTOR)"),
                 Fact("Not connected or unknown", records.Count - connected.Count, "SetupAPI and application history"),
+            ];
+            States =
+            [
                 Fact("Negotiated speeds", string.Join(", ", speeds) is { Length: > 0 } s ? s : "Unknown", "Hub queries"),
                 Fact("Live monitor", _monitor.IsRunning ? "Running" : "Stopped", "This application"),
                 Fact("Stored diagnostic findings", findings.Count, "Past runs of Diagnostics"),
             ];
-            Raise(nameof(Facts));
+            Raise(nameof(Counts));
+            Raise(nameof(States));
 
             var names = records.ToDictionary(r => r.Device.Identity, r => r.Name);
-            Table.SetRows((await _events.GetDeviceEventsAsync(20)).Select(e => new TableRow(
+            var recent = await _events.GetDeviceEventsAsync(20);
+            HasNoEvents = recent.Count == 0;
+            Raise(nameof(HasNoEvents));
+            Table.SetRows(recent.Select(e => new TableRow(
             [
                 TimeText.Format(e.OccurredUtc), e.Type.ToString(),
                 names.GetValueOrDefault(e.Identity) ?? e.Detail ?? e.Identity.InstanceId,
-            ])).ToList());
+            ], e.Identity)).ToList());
         }
         finally { IsBusy = false; }
 

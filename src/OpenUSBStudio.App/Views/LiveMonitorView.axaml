@@ -8,6 +8,7 @@
     <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
       <Button Content="{Binding StartStopText}" Command="{Binding StartStopCommand}" Margin="0,0,8,0"/>
       <Button Content="Export…" Command="{Binding ExportCommand}" Margin="0,0,8,0"/>
+      <Button Content="Clear data…" Command="{Binding ClearCommand}" Margin="0,0,8,0"/>
       <ComboBox ItemsSource="{Binding EventFilters}" SelectedIndex="{Binding EventFilter, Mode=TwoWay}"
                 MinWidth="140" Margin="0,0,16,0" AutomationProperties.Name="Event filter"/>
       <CheckBox Content="Write log file" IsChecked="{Binding LogToFile, Mode=TwoWay}" Margin="0,0,16,0"

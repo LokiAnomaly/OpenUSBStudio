@@ -7,6 +7,8 @@
 - Double-click on a device in the USB topology opens the Inspector.
 - Table headers follow horizontal scrolling. Clearer lines between columns, and the last column fills the width.
 - The About page uses the full window width.
+- Live monitor: "Clear data…" deletes the recorded device events. Log files stay.
+- Overview: summary cards, full-width recent events, double-click to open the Inspector.
 - Semi-transparent panels behind tables, the tree and property lists.
 - App icon. About page with project link and built-in licenses.
 - Standalone and runtime-dependent single-file builds.

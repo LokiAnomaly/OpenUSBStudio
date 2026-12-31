@@ -21,6 +21,8 @@ public interface IEventRepository
 {
     Task AddDeviceEventAsync(DeviceEvent item, CancellationToken ct = default);
     Task<IReadOnlyList<DeviceEvent>> GetDeviceEventsAsync(int limit, CancellationToken ct = default);
+    /// <summary>Deletes the recorded arrivals, removals and device actions. Nothing else.</summary>
+    Task ClearDeviceEventsAsync(CancellationToken ct = default);
     /// <summary>Returns false if the record was already stored.</summary>
     Task<bool> AddStorageEventAsync(StorageEvent item, CancellationToken ct = default);
     Task<IReadOnlyList<StorageEvent>> GetStorageEventsAsync(int limit, CancellationToken ct = default);

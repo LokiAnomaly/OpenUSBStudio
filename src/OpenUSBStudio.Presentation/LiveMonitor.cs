@@ -35,6 +35,7 @@ public sealed class LiveMonitorViewModel : TablePageViewModel
             Raise(nameof(StartStopText));
             Raise(nameof(Status));
         });
+        ClearCommand = Run(ClearAsync);
         monitor.Recorded += item => ui.Post(() =>
         {
             _rows.Insert(0, Row(item.Event));
@@ -45,6 +46,7 @@ public sealed class LiveMonitorViewModel : TablePageViewModel
     }
 
     public ICommand StartStopCommand { get; }
+    public ICommand ClearCommand { get; }
     public string StartStopText => _monitor.IsRunning ? "Stop monitoring" : "Start monitoring";
     public string Status => _monitor.IsRunning ? "Monitoring" : "Stopped. Changes are not being recorded.";
     public string LogPath => _monitor.LogPath;
@@ -95,6 +97,17 @@ public sealed class LiveMonitorViewModel : TablePageViewModel
     {
         _rows = (await _events.GetDeviceEventsAsync(Shown)).Select(Row).ToList();
         Table.SetRows(_rows.ToList());
+    }
+
+    private async Task ClearAsync()
+    {
+        if (!await Ui.ConfirmAsync("Clear live monitor data",
+                "Deletes all recorded device events, including those listed on the Overview page. "
+                + "Log files, settings and other history stay.", "Delete the recorded events", "Clear")) return;
+        await _events.ClearDeviceEventsAsync();
+        _rows.Clear();
+        Table.SetRows([]);
+        Ui.Notify(Severity.Success, "Live monitor data cleared", "New changes are recorded while monitoring runs.");
     }
 
     private static TableRow Row(DeviceEvent e) => new(

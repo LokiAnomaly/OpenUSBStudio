@@ -118,6 +118,22 @@ public sealed class PersistenceTests : IDisposable
     }
 
     [Fact]
+    public async Task Clearing_device_events_keeps_other_history()
+    {
+        var database = Create();
+        var observations = new ObservationRepository(database);
+        var events = new EventRepository(database);
+        await observations.AddAsync(Observation(Id, Noon));
+        await events.AddDeviceEventAsync(new DeviceEvent(Id, DeviceEventType.Arrived, Noon,
+            SourceKind.DeviceNotification, "Disk"));
+
+        await events.ClearDeviceEventsAsync();
+
+        Assert.Empty(await events.GetDeviceEventsAsync(10));
+        Assert.Single(await observations.GetDevicesAsync());
+    }
+
+    [Fact]
     public async Task Clearing_history_keeps_settings()
     {
         var database = Create();
