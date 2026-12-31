@@ -10,6 +10,8 @@
       <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="ColumnLine" Color="#40000000"/>
+          <SolidColorBrush x:Key="TableViewHeaderSeparatorFill" Color="#40000000"/>
           <SolidColorBrush x:Key="WindowFallback" Color="#F3F3F3"/>
           <SolidColorBrush x:Key="CardFill" Color="#B3FFFFFF"/>
           <SolidColorBrush x:Key="ListBackdrop" Color="#99FFFFFF"/>
@@ -23,6 +25,8 @@
           <SolidColorBrush x:Key="DialogScrim" Color="#66000000"/>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="ColumnLine" Color="#4DFFFFFF"/>
+          <SolidColorBrush x:Key="TableViewHeaderSeparatorFill" Color="#4DFFFFFF"/>
           <SolidColorBrush x:Key="WindowFallback" Color="#202020"/>
           <SolidColorBrush x:Key="CardFill" Color="#0DFFFFFF"/>
           <SolidColorBrush x:Key="ListBackdrop" Color="#59000000"/>
@@ -86,6 +90,11 @@
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="CornerRadius" Value="8"/>
       <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+    <!-- Lines between table columns, continuing the ones between the headers. -->
+    <Style Selector="TableViewCell">
+      <Setter Property="BorderBrush" Value="{DynamicResource ColumnLine}"/>
+      <Setter Property="BorderThickness" Value="0,0,1,0"/>
     </Style>
     <Style Selector="ListBox.nav ListBoxItem:pointerover">
       <Setter Property="Background" Value="{DynamicResource NavHover}"/>

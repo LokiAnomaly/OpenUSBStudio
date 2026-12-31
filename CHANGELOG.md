@@ -4,6 +4,9 @@
 
 - Interface moved from WPF to Avalonia 12.2.2. The .NET Desktop Runtime is no longer needed.
 - Double-click or Enter on a device opens the Inspector.
+- Double-click on a device in the USB topology opens the Inspector.
+- Table headers follow horizontal scrolling. Clearer lines between columns, and the last column fills the width.
+- The About page uses the full window width.
 - Semi-transparent panels behind tables, the tree and property lists.
 - App icon. About page with project link and built-in licenses.
 - Standalone and runtime-dependent single-file builds.

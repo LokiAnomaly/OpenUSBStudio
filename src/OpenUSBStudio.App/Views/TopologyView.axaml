@@ -18,7 +18,7 @@
         <ColumnDefinition Width="*" MinWidth="220"/>
       </Grid.ColumnDefinitions>
       <Border Classes="list">
-        <TreeView ItemsSource="{Binding Roots}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+        <TreeView x:Name="Tree" ItemsSource="{Binding Roots}" SelectedItem="{Binding Selected, Mode=TwoWay}"
                   Background="Transparent" AutomationProperties.Name="USB tree">
           <TreeView.Styles>
             <Style Selector="TreeViewItem">

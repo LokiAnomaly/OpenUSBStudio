@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.Input;
@@ -14,6 +15,8 @@ namespace OpenUSBStudio.Desktop.Controls;
 /// <summary>Search, column choice and sorting for a <see cref="TableViewModel"/>.</summary>
 public partial class RecordTable : UserControl
 {
+    private const double MinColumnWidth = 60;
+
     private TableViewModel? _table;
     private int? _sortColumn;
     private bool _descending;
@@ -29,6 +32,7 @@ public partial class RecordTable : UserControl
         };
         Rows.AddHandler(TappedEvent, OnTapped);
         Rows.DoubleTapped += OnDoubleTapped;
+        Rows.AddHandler(ScrollViewer.ScrollChangedEvent, OnScrolled);
         // The row handles some keys itself, so ask for handled events too.
         Rows.AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Bubble, handledEventsToo: true);
     }
@@ -66,12 +70,13 @@ public partial class RecordTable : UserControl
                 Header = column.Header,
                 Binding = new Binding($"Cells[{column.Index}]"),
                 Width = new GridLength(ColumnWidth(column.Key)),
-                MinWidth = 60,
+                MinWidth = MinColumnWidth,
                 IsVisible = column.IsVisible,
             });
             column.PropertyChanged += OnColumnChanged;
         }
         _table.PropertyChanged += OnTableChanged;
+        FillWidth();
         ShowRows();
     }
 
@@ -96,7 +101,41 @@ public partial class RecordTable : UserControl
 
     private void OnColumnChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (sender is ColumnViewModel column) Rows.Columns[column.Index].IsVisible = column.IsVisible;
+        if (sender is not ColumnViewModel column) return;
+        Rows.Columns[column.Index].IsVisible = column.IsVisible;
+        FillWidth();
+    }
+
+    /// <summary>
+    /// The last visible column takes the leftover width, so that there is no empty strip beside it.
+    /// It never gets narrower than its usual width; the table scrolls instead.
+    /// </summary>
+    private void FillWidth()
+    {
+        if (_table is null) return;
+        var last = Rows.Columns.LastOrDefault(c => c.IsVisible);
+        foreach (var column in _table.Columns)
+        {
+            var shown = Rows.Columns[column.Index];
+            if (shown == last)
+            {
+                shown.MinWidth = ColumnWidth(column.Key);
+                shown.Width = new GridLength(1, GridUnitType.Star);
+            }
+            else if (shown.Width.IsStar)
+            {
+                shown.MinWidth = MinColumnWidth;
+                shown.Width = new GridLength(ColumnWidth(column.Key));
+            }
+        }
+    }
+
+    // Avalonia 12.2.2 looks for the scroll viewer before the table has one, so the headers
+    // never hear about horizontal scrolling. Lay them out again whenever the rows move.
+    private void OnScrolled(object? sender, ScrollChangedEventArgs e)
+    {
+        if (e.OffsetDelta.X != 0 || e.ExtentDelta.X != 0 || e.ViewportDelta.X != 0)
+            Rows.GetVisualDescendants().OfType<TableViewColumnHeadersPresenter>().FirstOrDefault()?.InvalidateArrange();
     }
 
     private void OnTableChanged(object? sender, PropertyChangedEventArgs e)

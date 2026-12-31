@@ -4,7 +4,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:OpenUSBStudio.Desktop.Controls">
   <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-    <StackPanel MaxWidth="720" HorizontalAlignment="Left" Margin="0,0,12,0">
+    <StackPanel Margin="0,0,12,0">
       <TextBlock Classes="page-title" Text="About"/>
       <Border Classes="card">
         <DockPanel>
