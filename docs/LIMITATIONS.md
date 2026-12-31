@@ -1,8 +1,8 @@
 # Known limitations
 
 **Verification**
-- Never run on Windows. CI's smoke test is the first run of the pages and the P/Invoke code, and a CI runner has
-  no USB hardware.
+- Runs on Windows, but not every reading has been checked against the hardware checklist. CI's smoke test loads
+  the pages on a runner without USB hardware.
 - Event parsing is tested with synthetic XML, not captured events.
 
 **Devices and topology**
