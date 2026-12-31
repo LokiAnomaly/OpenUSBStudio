@@ -13,9 +13,12 @@ namespace OpenUSBStudio.Win32;
 /// Ejecting runs as the user. Enable, disable and uninstall need administrator rights, so this starts the same
 /// program elevated for that one action and reads the result from its exit code.
 /// </summary>
-public sealed class DeviceControl : IDeviceControl
+public sealed class DeviceControl : IDeviceControl, IDeviceRemover
 {
     public const string Argument = "--device-action";
+    public const string RemoveArgument = "--remove-disconnected";
+    // Windows limits a command line to 32767 characters.
+    private const int CommandLineBudget = 30000;
     private const int Cancelled = 1223, RebootRequired = 3010, Invalid = 87;
     private const uint DisableUiNotOk = 4, DisablePersist = 8;
 
@@ -36,6 +39,63 @@ public sealed class DeviceControl : IDeviceControl
             return FromExitCode(process.ExitCode);
         }
         catch (Win32Exception e) { return new(e.NativeErrorCode, e.Message); }
+    }
+
+    /// <summary>One elevation for the whole list, or one per command line if it is very long.</summary>
+    public async Task<OperationResult> RemoveAsync(IReadOnlyList<string> instanceIds)
+    {
+        if (IsElevated) return FromExitCode(await Task.Run(() => Remove(instanceIds)));
+        var batches = new List<List<string>> { new() };
+        var length = 0;
+        foreach (var id in instanceIds)
+        {
+            if (length + id.Length + 3 > CommandLineBudget)
+            {
+                batches.Add([]);
+                length = 0;
+            }
+            batches[^1].Add(id);
+            length += id.Length + 3;
+        }
+
+        var outcome = new OperationResult(0, "Done.");
+        foreach (var batch in batches)
+        {
+            try
+            {
+                var start = new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = true, Verb = "runas" };
+                start.ArgumentList.Add(RemoveArgument);
+                foreach (var id in batch) start.ArgumentList.Add(id);
+                using var process = Process.Start(start) ?? throw new Win32Exception(Cancelled);
+                await process.WaitForExitAsync();
+                var result = FromExitCode(process.ExitCode);
+                if (!result.Success || result.NeedsRestart) outcome = result;
+            }
+            catch (Win32Exception e) { return new(e.NativeErrorCode, e.Message); }
+        }
+        return outcome;
+    }
+
+    /// <summary>
+    /// The elevated side of the removal. It checks every ID itself: only USB and USBSTOR devices that are not
+    /// present are uninstalled, whatever the command line says.
+    /// </summary>
+    public static int Remove(IEnumerable<string> instanceIds)
+    {
+        int failed = 0, restart = 0;
+        foreach (var id in instanceIds)
+        {
+            if (!(id.StartsWith("USB\\", StringComparison.OrdinalIgnoreCase)
+                  || id.StartsWith("USBSTOR\\", StringComparison.OrdinalIgnoreCase))
+                || id.Contains("ROOT_HUB", StringComparison.OrdinalIgnoreCase)
+                || CfgMgr.CM_Locate_DevNodeW(out _, id, 0) == CfgMgr.Success // present
+                || CfgMgr.CM_Locate_DevNodeW(out _, id, CfgMgr.LocatePhantom) != CfgMgr.Success) // already gone
+                continue;
+            var result = Uninstall(id);
+            if (!result.Success && failed == 0) failed = result.Error;
+            if (result.NeedsRestart) restart = RebootRequired;
+        }
+        return failed != 0 ? failed : restart;
     }
 
     /// <summary>The elevated side: runs the action named on the command line.</summary>

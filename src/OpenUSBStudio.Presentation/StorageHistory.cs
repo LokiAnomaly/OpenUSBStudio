@@ -13,10 +13,11 @@ public sealed class StorageHistoryViewModel : TablePageViewModel
 {
     private readonly StorageHistoryService _history;
     private readonly DeviceInventoryService _inventory;
+    private readonly IStorageLogCleaner _logs;
     private bool _usbOnly = true;
 
     public StorageHistoryViewModel(StorageHistoryService history, DeviceInventoryService inventory,
-        IUserInterface ui)
+        IStorageLogCleaner logs, IUserInterface ui)
         : base(PageId.StorageHistory, "Storage history", "\uE81C", ui, new TableViewModel(
             ("time", "Time", true), ("vendor", "Vendor", true), ("product", "Product", true),
             ("serial", "Serial number", true), ("capacity", "Capacity (bytes)", true), ("size", "Capacity", true),
@@ -25,13 +26,15 @@ public sealed class StorageHistoryViewModel : TablePageViewModel
             ("basis", "Matched by", false), ("channel", "Channel", true), ("event", "Event ID", true),
             ("record", "Record ID", false), ("machine", "Source computer", false)))
     {
-        (_history, _inventory) = (history, inventory);
+        (_history, _inventory, _logs) = (history, inventory, logs);
         OpenFileCommand = Run(async () =>
         {
             if (await Ui.PickOpenFileAsync("Event log files|*.evtx") is not { } path) return;
             Report([await _history.ReadFileAsync(path)]);
             await ShowStoredAsync();
         });
+        ClearCommand = Run(ClearAsync);
+        ClearLogsCommand = Run(ClearLogsAsync);
         CopyXmlCommand = new Command(() =>
         {
             if (Table.SelectedRow?.Tag is StorageEvent e) Ui.Copy(e.RawXml);
@@ -45,6 +48,8 @@ public sealed class StorageHistoryViewModel : TablePageViewModel
 
     public ICommand OpenFileCommand { get; }
     public ICommand CopyXmlCommand { get; }
+    public ICommand ClearCommand { get; }
+    public ICommand ClearLogsCommand { get; }
     public string SelectedXml => (Table.SelectedRow?.Tag as StorageEvent)?.RawXml ?? "";
     public string Status { get; private set; } = "";
 
@@ -68,6 +73,42 @@ public sealed class StorageHistoryViewModel : TablePageViewModel
         finally { IsBusy = false; }
     }
 
+    private async Task ClearAsync()
+    {
+        if (!await Ui.ConfirmAsync("Clear storage history",
+                "Deletes the storage records this application collected. Windows keeps its own event logs; "
+                + "their older records will not be imported again. Use \"Clear Windows logs\" to delete those too.",
+                "Delete the storage history", "Clear")) return;
+        await _history.ClearAsync();
+        await ShowClearedAsync("Storage history cleared.");
+    }
+
+    private async Task ClearLogsAsync()
+    {
+        if (!await Ui.ConfirmAsync("Clear Windows storage logs",
+                "Permanently empties these Windows event logs, for all users and all disks, then clears the "
+                + $"history here:\n\n{string.Join("\n", StorageChannels.All.Select(c => c.Channel))}\n\n"
+                + "Windows will ask for administrator rights and records that a log was cleared. Other traces of "
+                + "USB devices, such as registry entries, remain.",
+                "I understand this cannot be undone", "Clear logs")) return;
+        var result = await _logs.ClearAsync();
+        if (!result.Success)
+        {
+            Ui.Notify(Severity.Caution, "Windows logs not cleared", result.Message);
+            return;
+        }
+        await _history.ClearAsync();
+        await ShowClearedAsync("Windows storage logs and storage history cleared.");
+    }
+
+    private async Task ShowClearedAsync(string message)
+    {
+        await ShowStoredAsync();
+        Status = message;
+        Raise(nameof(Status));
+        Ui.Notify(Severity.Success, "Cleared", message);
+    }
+
     private void Report(IReadOnlyList<ReadReport> reports)
     {
         Status = string.Join(Environment.NewLine, reports.Select(Describe));
@@ -85,6 +126,7 @@ public sealed class StorageHistoryViewModel : TablePageViewModel
             _ => $"unavailable: {r.Message}",
         };
         var bad = r.Unreadable > 0 ? $", {r.Unreadable} not understood" : "";
+        if (r.Skipped > 0) bad += $", {r.Skipped} from before the last clear skipped";
         var empty = r.Read == 0 ? ". This does not show that no device was ever connected." : "";
         return $"{r.Source}: {state}{bad}{empty}";
     }

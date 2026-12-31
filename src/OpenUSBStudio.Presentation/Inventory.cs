@@ -58,15 +58,18 @@ public sealed class InventoryViewModel : TablePageViewModel
     private readonly DeviceInventoryService _inventory;
     private readonly DeviceSelection _selection;
     private readonly DeviceManagementService _management;
+    private readonly DeviceCleanupService _cleanup;
     private int _connectionFilter;
 
     public InventoryViewModel(DeviceInventoryService inventory, DeviceSelection selection, INavigator navigator,
-        DeviceManagementService management, IUserInterface ui)
+        DeviceManagementService management, DeviceCleanupService cleanup, IUserInterface ui)
         : base(PageId.Inventory, "Devices", "\uE8FD", ui, CreateTable())
     {
         _inventory = inventory;
         _selection = selection;
         _management = management;
+        _cleanup = cleanup;
+        RemoveDisconnectedCommand = Run(RemoveDisconnectedAsync);
         ActionCommand = new Command(parameter =>
         {
             if (Enum.TryParse<DeviceAction>(parameter as string, out var action)) _ = ActAsync(action);
@@ -91,6 +94,7 @@ public sealed class InventoryViewModel : TablePageViewModel
     }
 
     public ICommand InspectCommand { get; }
+    public ICommand RemoveDisconnectedCommand { get; }
     public ICommand ActionCommand { get; }
     public ICommand CopyInstanceIdCommand { get; }
     public IReadOnlyList<string> ConnectionFilters { get; } = ["All devices", "Connected", "Not connected or unknown"];
@@ -128,6 +132,35 @@ public sealed class InventoryViewModel : TablePageViewModel
             Ui.Notify(result.Success ? Severity.Success : Severity.Critical, prompt.Title, result.Message);
         }
         catch (Exception e) { Ui.Notify(Severity.Critical, Title, e.Message); }
+    }
+
+    private async Task RemoveDisconnectedAsync()
+    {
+        await LoadAsync();
+        var candidates = DeviceCleanupService.Candidates(_inventory.Current);
+        if (candidates.Count == 0)
+        {
+            Ui.Notify(Severity.Success, "Nothing to remove", "Every listed device is connected.");
+            return;
+        }
+        if (!await Ui.ConfirmAsync("Remove disconnected devices",
+                $"Removes {candidates.Count} devices that are not connected or unknown, from Windows and from this "
+                + "application's history. Windows asks for administrator rights. A device is installed again when "
+                + "you next plug it in, but its settings, such as its COM port number, can be lost. That includes "
+                + "keyboards, drives and phones you use only sometimes. Event logs and some registry entries remain.",
+                "I understand and want to remove them", "Remove")) return;
+        var result = await _cleanup.RunAsync(candidates);
+        if (result.Cancelled)
+        {
+            Ui.Notify(Severity.Caution, "Nothing removed", "Administrator rights were not granted.");
+            return;
+        }
+        await LoadAsync();
+        var message = $"{result.Removed} removed"
+            + (result.Failed > 0 ? $", {result.Failed} could not be removed" : "") + "."
+            + (result.NeedsRestart ? " Restart the computer to finish." : "")
+            + (result.Message is { } m ? " " + m : "");
+        Ui.Notify(result.Failed > 0 ? Severity.Caution : Severity.Success, "Disconnected devices", message);
     }
 
     public override async Task LoadAsync()

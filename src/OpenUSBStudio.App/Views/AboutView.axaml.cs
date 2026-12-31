@@ -32,6 +32,9 @@ public partial class AboutView : UserControl
 
     private void OnOpenProject(object? sender, RoutedEventArgs e) => Open(AboutViewModel.ProjectUrl);
 
+    private void OnOpenRelease(object? sender, RoutedEventArgs e) =>
+        Open((DataContext as AboutViewModel)?.Updates.ReleaseUrl);
+
     private void OnOpenData(object? sender, RoutedEventArgs e) => Open((DataContext as AboutViewModel)?.DataFolder);
 
     private void Open(string? target)

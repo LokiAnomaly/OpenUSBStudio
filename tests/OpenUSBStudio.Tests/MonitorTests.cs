@@ -38,6 +38,7 @@ public sealed class MonitorTests : IDisposable
             Added.Clear();
             return Task.CompletedTask;
         }
+        public Task ClearStorageEventsAsync(CancellationToken ct = default) => Task.CompletedTask;
         public Task<bool> AddStorageEventAsync(StorageEvent item, CancellationToken ct = default) => Task.FromResult(true);
         public Task<IReadOnlyList<StorageEvent>> GetStorageEventsAsync(int limit, CancellationToken ct = default) =>
             Task.FromResult<IReadOnlyList<StorageEvent>>([]);

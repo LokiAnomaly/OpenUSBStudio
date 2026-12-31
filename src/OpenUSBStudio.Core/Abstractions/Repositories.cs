@@ -13,6 +13,8 @@ public interface IObservationRepository
     Task<IReadOnlyList<DeviceObservation>> GetAsync(DeviceIdentity identity, CancellationToken ct = default);
     /// <summary>Records that a known device was observed again, unchanged.</summary>
     Task TouchAsync(DeviceIdentity identity, DateTimeOffset seenUtc, CancellationToken ct = default);
+    /// <summary>Forgets these devices and everything observed about them.</summary>
+    Task DeleteAsync(IReadOnlyCollection<DeviceIdentity> identities, CancellationToken ct = default);
     /// <summary>First and last time this application observed each device. Not connection times.</summary>
     Task<IReadOnlyList<DeviceHistory>> GetDevicesAsync(CancellationToken ct = default);
 }
@@ -23,6 +25,8 @@ public interface IEventRepository
     Task<IReadOnlyList<DeviceEvent>> GetDeviceEventsAsync(int limit, CancellationToken ct = default);
     /// <summary>Deletes the recorded arrivals, removals and device actions. Nothing else.</summary>
     Task ClearDeviceEventsAsync(CancellationToken ct = default);
+    /// <summary>Deletes this application's copy of the storage records. Windows logs are not touched.</summary>
+    Task ClearStorageEventsAsync(CancellationToken ct = default);
     /// <summary>Returns false if the record was already stored.</summary>
     Task<bool> AddStorageEventAsync(StorageEvent item, CancellationToken ct = default);
     Task<IReadOnlyList<StorageEvent>> GetStorageEventsAsync(int limit, CancellationToken ct = default);

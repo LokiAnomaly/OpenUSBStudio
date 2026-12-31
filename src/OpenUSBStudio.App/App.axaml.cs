@@ -73,6 +73,7 @@ public partial class App : Application
                     await ActivateAsync(navigation.Current);
             });
             await monitor.RestoreAsync();
+            _ = services.GetRequiredService<UpdateViewModel>().RestoreAsync(); // the network must not delay the window
             await ActivateAsync(navigation.Current);
         }
         catch (Exception ex)
@@ -117,9 +118,16 @@ public partial class App : Application
         services.AddSingleton<IVolumeSource, VolumeSource>();
         services.AddSingleton<SpeedTestService>();
         services.AddSingleton<SpeedTestViewModel>();
+        services.AddSingleton(new UpdateService(new HttpClient { Timeout = TimeSpan.FromSeconds(15) }, version));
+        services.AddSingleton<UpdateViewModel>();
         services.AddSingleton(s => new AboutViewModel(version, data, s.GetRequiredService<IHistoryMaintenance>(),
-            s.GetRequiredService<DeviceInventoryService>(), s.GetRequiredService<IUserInterface>()));
-        services.AddSingleton<IDeviceControl, DeviceControl>();
+            s.GetRequiredService<DeviceInventoryService>(), s.GetRequiredService<UpdateViewModel>(),
+            s.GetRequiredService<IUserInterface>()));
+        services.AddSingleton<DeviceControl>();
+        services.AddSingleton<IDeviceControl>(s => s.GetRequiredService<DeviceControl>());
+        services.AddSingleton<IDeviceRemover>(s => s.GetRequiredService<DeviceControl>());
+        services.AddSingleton<IStorageLogCleaner, StorageLogCleaner>();
+        services.AddSingleton<DeviceCleanupService>();
         services.AddSingleton<DeviceManagementService>();
         services.AddSingleton<DiagnosticsService>();
         services.AddSingleton<DiagnosticsViewModel>();

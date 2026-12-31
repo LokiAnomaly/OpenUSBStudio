@@ -41,6 +41,9 @@ The interface is built with [Avalonia](https://avaloniaui.net/).
 Reading the storage diagnostic channels may need administrator rights. Enable, disable and uninstall ask for
 elevation for that one action. Everything else is meant to work as a standard user.
 
+The only network request is the update check on the About page, to `api.github.com`. It runs when asked, or at start
+if you enable that. Removing disconnected devices and clearing the Windows storage logs ask for elevation.
+
 Data is kept in `%LOCALAPPDATA%\OpenUSBStudio`. It contains device serial numbers; treat it as personal data.
 
 ## Documentation

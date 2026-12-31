@@ -12,8 +12,10 @@ public static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        // The elevated helper does one action and exits without opening anything.
+        // The elevated helper does one job and exits without opening anything.
         if (args.FirstOrDefault() == DeviceControl.Argument) return DeviceControl.RunFromArguments(args);
+        if (args.FirstOrDefault() == DeviceControl.RemoveArgument) return DeviceControl.Remove(args.Skip(1));
+        if (args is [StorageLogCleaner.Argument]) return StorageLogCleaner.Clear();
         SmokeTest = args.Contains("--smoke-test");
         try { return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args); }
         catch (Exception e)

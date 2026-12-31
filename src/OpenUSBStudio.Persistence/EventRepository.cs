@@ -36,6 +36,12 @@ public sealed class EventRepository(Database database) : IEventRepository
         Sql.Execute(connection, null, "DELETE FROM device_events");
     }, ct);
 
+    public Task ClearStorageEventsAsync(CancellationToken ct = default) => Task.Run(() =>
+    {
+        using var connection = database.Open();
+        Sql.Execute(connection, null, "DELETE FROM storage_events");
+    }, ct);
+
     public Task<bool> AddStorageEventAsync(StorageEvent e, CancellationToken ct = default) => Task.Run(() =>
     {
         using var connection = database.Open();

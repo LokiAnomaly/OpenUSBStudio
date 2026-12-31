@@ -29,6 +29,18 @@ public interface IDeviceControl
     Task<OperationResult> RunAsync(DeviceAction action, string instanceId);
 }
 
+/// <summary>Uninstalls devices that are not connected. Connected ones are left alone.</summary>
+public interface IDeviceRemover
+{
+    Task<OperationResult> RemoveAsync(IReadOnlyList<string> instanceIds);
+}
+
+/// <summary>Empties the Windows event logs behind storage history. Callers confirm with the user first.</summary>
+public interface IStorageLogCleaner
+{
+    Task<OperationResult> ClearAsync();
+}
+
 /// <param name="Root">For example E:\.</param>
 /// <param name="VolumeId">The volume GUID path. The drive letter is only where it is mounted now.</param>
 /// <param name="DeviceChain">The disk's instance ID followed by its parents.</param>

@@ -46,6 +46,21 @@ public sealed class ObservationRepository(Database database) : IObservationRepos
                 """, identity.MachineId, identity.InstanceId, seenUtc);
         }, ct);
 
+    public Task DeleteAsync(IReadOnlyCollection<DeviceIdentity> identities, CancellationToken ct = default) =>
+        Task.Run(() =>
+        {
+            using var connection = database.Open();
+            using var transaction = connection.BeginTransaction();
+            foreach (var id in identities)
+            {
+                ct.ThrowIfCancellationRequested();
+                // Observations and their properties go with the device, through the foreign keys.
+                Sql.Execute(connection, transaction,
+                    "DELETE FROM devices WHERE machine_id = $p0 AND instance_id = $p1", id.MachineId, id.InstanceId);
+            }
+            transaction.Commit();
+        }, ct);
+
     public Task<IReadOnlyList<DeviceObservation>> GetAsync(DeviceIdentity identity, CancellationToken ct = default) =>
         Task.Run<IReadOnlyList<DeviceObservation>>(() =>
         {

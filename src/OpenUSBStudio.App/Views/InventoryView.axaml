@@ -8,6 +8,7 @@
     <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
       <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="0,0,8,0"/>
       <Button Content="Export…" Command="{Binding ExportCommand}" Margin="0,0,8,0"/>
+      <Button Content="Remove disconnected…" Command="{Binding RemoveDisconnectedCommand}" Margin="0,0,8,0"/>
       <ComboBox ItemsSource="{Binding ConnectionFilters}" SelectedIndex="{Binding ConnectionFilter, Mode=TwoWay}"
                 MinWidth="200" AutomationProperties.Name="Connection filter"/>
       <ProgressBar Width="80" MinWidth="80" Height="4" Margin="12,0" VerticalAlignment="Center" IsIndeterminate="True" IsVisible="{Binding IsBusy}"/>

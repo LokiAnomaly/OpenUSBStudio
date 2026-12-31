@@ -134,6 +134,19 @@ public sealed class PersistenceTests : IDisposable
     }
 
     [Fact]
+    public async Task Deleting_a_device_removes_its_observations()
+    {
+        var database = Create();
+        var observations = new ObservationRepository(database);
+        await observations.AddAsync(Observation(Id, Noon));
+
+        await observations.DeleteAsync([Id]);
+
+        Assert.Empty(await observations.GetDevicesAsync());
+        Assert.Empty(await observations.GetAsync(Id));
+    }
+
+    [Fact]
     public async Task Clearing_history_keeps_settings()
     {
         var database = Create();

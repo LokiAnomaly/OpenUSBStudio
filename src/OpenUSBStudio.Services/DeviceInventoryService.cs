@@ -36,6 +36,14 @@ public sealed class DeviceInventoryService(IDeviceSource source, IObservationRep
         Current = [];
     }
 
+    /// <summary>Called after these devices were deleted.</summary>
+    public void Forget(IReadOnlyCollection<DeviceIdentity> identities)
+    {
+        var gone = identities.ToHashSet();
+        foreach (var id in gone) _stored.Remove(id);
+        Current = Current.Where(r => !gone.Contains(r.Device.Identity)).ToList();
+    }
+
     public async Task<IReadOnlyList<DeviceRecord>> RefreshAsync(CancellationToken ct = default)
     {
         await _gate.WaitAsync(ct).ConfigureAwait(false);

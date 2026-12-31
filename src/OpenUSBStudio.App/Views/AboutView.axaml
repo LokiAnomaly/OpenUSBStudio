@@ -35,6 +35,18 @@
       </Border>
       <Border Classes="card">
         <StackPanel>
+          <TextBlock Classes="heading" Text="Updates"/>
+          <TextBlock Classes="body" Margin="0,4,0,8" Text="{Binding Updates.Status}"/>
+          <WrapPanel>
+            <Button Content="Check for updates" Command="{Binding Updates.CheckCommand}" Margin="0,0,8,0"/>
+            <Button Content="Open download page" Classes="accent" Click="OnOpenRelease"
+                    IsVisible="{Binding Updates.IsAvailable}" Margin="0,0,8,0"/>
+            <CheckBox Content="Check when the app starts" IsChecked="{Binding Updates.CheckOnStart, Mode=TwoWay}"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel>
           <TextBlock Classes="heading" Text="Data"/>
           <TextBlock Classes="note"
                      Text="The history database and logs contain device serial numbers. Treat them as personal data."/>

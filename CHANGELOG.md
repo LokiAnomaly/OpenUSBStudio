@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 1.0.0
+
+- Update check against the GitHub releases, on the About page. Off at start unless enabled.
+- Storage history: clear the application's copy, or also the Windows logs (administrator).
+- Devices: remove disconnected and unknown devices (administrator).
 
 - Interface moved from WPF to Avalonia 12.2.2. The .NET Desktop Runtime is no longer needed.
 - Double-click or Enter on a device opens the Inspector.

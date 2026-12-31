@@ -2,7 +2,7 @@
   <PropertyGroup>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
     <Authors>Loki Δ∇∆ (LokiAnomaly)</Authors>
     <Copyright>Copyright © 2026 Loki Δ∇∆ (LokiAnomaly)</Copyright>
     <RepositoryUrl>https://github.com/LokiAnomaly/OpenUSBStudio</RepositoryUrl>

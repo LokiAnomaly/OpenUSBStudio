@@ -34,6 +34,11 @@ internal sealed class FakeObservations : IObservationRepository
     }
     public Task TouchAsync(DeviceIdentity identity, DateTimeOffset seenUtc, CancellationToken ct = default) =>
         Task.CompletedTask;
+    public Task DeleteAsync(IReadOnlyCollection<DeviceIdentity> identities, CancellationToken ct = default)
+    {
+        Added.RemoveAll(o => identities.Contains(o.Identity));
+        return Task.CompletedTask;
+    }
     public Task<IReadOnlyList<DeviceObservation>> GetAsync(DeviceIdentity identity, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<DeviceObservation>>(Added.Where(o => o.Identity.Equals(identity)).ToList());
     public Task<IReadOnlyList<DeviceHistory>> GetDevicesAsync(CancellationToken ct = default) =>

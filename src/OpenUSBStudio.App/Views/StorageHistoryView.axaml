@@ -9,7 +9,9 @@
       <Button Content="Read logs" Command="{Binding RefreshCommand}" Margin="0,0,8,0"/>
       <Button Content="Open .evtx file…" Command="{Binding OpenFileCommand}" Margin="0,0,8,0"/>
       <Button Content="Export…" Command="{Binding ExportCommand}" Margin="0,0,8,0"/>
-      <Button Content="Copy event XML" Command="{Binding CopyXmlCommand}" Margin="0,0,16,0"/>
+      <Button Content="Copy event XML" Command="{Binding CopyXmlCommand}" Margin="0,0,8,0"/>
+      <Button Content="Clear history…" Command="{Binding ClearCommand}" Margin="0,0,8,0"/>
+      <Button Content="Clear Windows logs…" Command="{Binding ClearLogsCommand}" Margin="0,0,16,0"/>
       <CheckBox Content="USB only" IsChecked="{Binding UsbOnly, Mode=TwoWay}"/>
       <ProgressBar Width="80" MinWidth="80" Height="4" Margin="12,0" VerticalAlignment="Center" IsIndeterminate="True" IsVisible="{Binding IsBusy}"/>
     </WrapPanel>

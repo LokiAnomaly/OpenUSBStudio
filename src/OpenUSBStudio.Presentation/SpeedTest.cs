@@ -93,11 +93,12 @@ public sealed class SpeedTestViewModel : TablePageViewModel
 public sealed class AboutViewModel : PageViewModel
 {
     public AboutViewModel(string version, string dataFolder, Core.Abstractions.IHistoryMaintenance history,
-        DeviceInventoryService inventory, IUserInterface ui)
+        DeviceInventoryService inventory, UpdateViewModel updates, IUserInterface ui)
         : base(PageId.About, "About", "\uE946")
     {
         Version = version;
         DataFolder = dataFolder;
+        Updates = updates;
         ClearHistoryCommand = new AsyncCommand(async () =>
         {
             if (!await ui.ConfirmAsync("Clear history",
@@ -128,6 +129,7 @@ public sealed class AboutViewModel : PageViewModel
     public const string ProjectUrl = "https://github.com/LokiAnomaly/OpenUSBStudio";
     public string Version { get; }
     public string DataFolder { get; }
+    public UpdateViewModel Updates { get; }
     public string UsbIdsVersion => $"usb.ids {_inventory.UsbIds.Version}";
     public ICommand ClearHistoryCommand { get; }
     public ICommand ImportUsbIdsCommand { get; }
