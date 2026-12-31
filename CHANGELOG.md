@@ -5,7 +5,6 @@
 - Update check against the GitHub releases, on the About page. Off at start unless enabled.
 - Storage history: clear the application's copy, or also the Windows logs (administrator).
 - Devices: remove disconnected and unknown devices (administrator).
-
 - Interface moved from WPF to Avalonia 12.2.2. The .NET Desktop Runtime is no longer needed.
 - Double-click or Enter on a device opens the Inspector.
 - Double-click on a device in the USB topology opens the Inspector.
@@ -25,4 +24,4 @@
 - Live monitor with history, rotating log and tray option.
 - Storage history from the Partition and Storsvc diagnostic channels and from `.evtx` files.
 - Diagnostics, confirmed device actions, overview, local speed test.
-- None of the above has been verified on Windows hardware.
+- Not every reading has been checked against the hardware checklist.
